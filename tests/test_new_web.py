@@ -236,7 +236,7 @@ class NewWebTests(unittest.TestCase):
         def assert_playback_colors(container, icon, progress):
             colors = self.page.locator('.play-button').evaluate('''el => {
               const control = el.shadowRoot.querySelector('button');
-              const slider = document.querySelector('#music-progress').shadowRoot;
+              const played = document.querySelector('.played-track path:last-child');
               return {
                 container: getComputedStyle(control, '::before').backgroundColor,
                 icon: getComputedStyle(el.querySelector('svg')).fill,
@@ -244,7 +244,7 @@ class NewWebTests(unittest.TestCase):
                   getComputedStyle(badge).backgroundColor,
                   getComputedStyle(badge.querySelector('svg')).fill,
                 ]),
-                progress: getComputedStyle(slider.querySelector('.track'), '::after').backgroundColor,
+                progress: getComputedStyle(played).stroke,
               };
             }''')
             self.assertEqual(colors, {
@@ -688,6 +688,55 @@ class NewWebTests(unittest.TestCase):
             self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),320)
         finally:
             cdp.detach()
+
+    def test_playback_wave_tracks_play_state_drag_and_reduced_motion(self):
+        self.page.set_viewport_size({'width':390,'height':844})
+        self.start(1887)
+        slider = self.page.locator('#music-progress')
+        slider.scroll_into_view_if_needed()
+        wave = self.page.locator('.played-track path:last-child')
+        def wait_wave(moving):
+            self.page.wait_for_function('''moving => {
+                const path = document.querySelector('.played-track path:last-child');
+                return path?.getTotalLength() > 0 && (path.getBBox().height > 6) === moving;
+            }''',arg=moving)
+        wait_wave(True)
+        self.page.mouse.move(*self.slider_point(slider,.6))
+        self.page.mouse.down()
+        self.page.wait_for_function("document.querySelector('.played-track path:last-child').getBBox().height===0")
+        self.page.mouse.up()
+        wait_wave(True)
+        self.mock_music(music_info={'state':2})
+        wait_wave(False)
+        self.mock_music(music_info={'state':1},play_state=True)
+        wait_wave(True)
+        self.page.emulate_media(reduced_motion='reduce')
+        self.page.wait_for_timeout(100)
+        frozen = wave.get_attribute('d')
+        self.page.wait_for_timeout(150)
+        self.assertEqual(wave.get_attribute('d'),frozen)
+        self.mock_music(music_info={'duration':0,'position':0})
+        wave.wait_for(state='detached')
+
+    def test_sleep_ring_keeps_original_duration_across_navigation(self):
+        self.start(1887)
+        self.page.emulate_media(reduced_motion='reduce')
+        timer = self.page.locator('.quick-card').filter(has_text='定时暂停')
+        timer.click()
+        self.page.get_by_role('button',name='15 分钟',exact=True).click()
+        self.page.get_by_role('button',name='开始计时',exact=True).click()
+        timer.locator('.wavy-progress').wait_for()
+        self.page.locator('.sidebar a[href="#/sound"]').click()
+        self.page.locator('.sound-page').wait_for()
+        self.page.evaluate('''() => { const now = Date.now; Date.now = () => now() + 450000; }''')
+        self.page.locator('.sidebar nav a[href="#/music"]').click()
+        timer.click()
+        self.page.get_by_role('timer').filter(has_text='07:').wait_for()
+        self.page.wait_for_function("document.querySelector('.timer-ring path:last-child')?.getTotalLength()>0")
+        ring = self.page.locator('.timer-ring')
+        self.assertAlmostEqual(ring.evaluate("el=>el.lastElementChild.getTotalLength()/el.firstElementChild.getTotalLength()"),1,delta=.35)
+        self.page.get_by_role('button',name='取消定时',exact=True).click()
+        timer.locator('.wavy-progress').wait_for(state='detached')
 
     def test_anonymous_search_sends_public_audio_url_even_with_unisound(self):
         self.context.route('https://r1.wxfsq.com/music**',lambda route:route.fulfill(json={'code':1,'data':{'list':[{'id':'661836412,kuwo','name':'Song of Wings','artist':'PROJECT ACES'}]}}))
@@ -1714,6 +1763,7 @@ class NewWebTests(unittest.TestCase):
         self.assertFalse(any(m['type']=='BT_StartScan' for m in self.sent()))
         nearby.get_by_role('button',name='搜索设备',exact=True).click()
         nearby.get_by_role('status').filter(has_text='正在发现附近的设备').wait_for()
+        nearby.locator('.waiting-indicator.circular path:last-child[d]').wait_for(state='attached')
         self.assertTrue(nearby.get_by_role('button',name='正在搜索',exact=True).is_disabled())
         self.assertEqual(nearby.get_by_text('无线耳机',exact=True).count(),0)
         self.page.evaluate('''()=>Object.assign(mockSockets.at(-1).bluetooth,{
@@ -1724,6 +1774,7 @@ class NewWebTests(unittest.TestCase):
           ]})''')
         self.page.get_by_role('button',name='刷新',exact=True).click()
         nearby.get_by_role('status').filter(has_text='搜索已结束').wait_for()
+        self.assertEqual(nearby.locator('.waiting-indicator').count(),0)
         self.assertEqual(nearby.locator('.simple-list li').count(),1)
         nearby.get_by_role('button',name='配对 本轮耳机 · AA:BB:CC:DD:EE:03',exact=True).click()
         self.assertIn({'type':'BT_createBond','mac':'AA:BB:CC:DD:EE:03'},self.sent())

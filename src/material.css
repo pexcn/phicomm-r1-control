@@ -262,11 +262,7 @@ md-outlined-select {
     transition: rotate var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
   .waiting-indicator {
-    display: inline-flex;
-    vertical-align: middle;
-    margin-inline-start: 6px;
-    --md-circular-progress-size: 16px;
-    --md-circular-progress-active-indicator-width: 2px;
+    display: block;
     --motion-enter-offset: 0;
     animation: material-enter var(--md-sys-motion-duration-short2) ease-out 180ms both;
   }

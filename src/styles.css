@@ -561,13 +561,22 @@ md-dialog {
   font: var(--type-title-medium);
 }
 .seek-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
   color: var(--muted);
   margin-top: 28px;
   font-variant-numeric: tabular-nums;
   font: var(--type-body-small);
+}
+.seek-row > md-slider,
+.seek-row > .played-track {
+  grid-area: 1 / 2;
+}
+.seek-row > .played-track {
+  margin-inline: 24px;
+  width: calc(100% - 48px);
 }
 .player-controls {
   display: flex;
@@ -739,9 +748,35 @@ md-dialog {
   padding: 32px;
   color: var(--muted);
 }
-.loading-state md-circular-progress {
-  width: 24px;
-  height: 24px;
+.scan-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.timer-face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--accent);
+}
+.timer-face > * {
+  grid-area: 1 / 1;
+}
+.timer-face .timer-ring {
+  width: 160px;
+  height: 160px;
+  stroke-width: 6;
+}
+.timer-readout {
+  text-align: center;
+  color: var(--muted);
+  font: var(--type-body-medium);
+}
+.timer-readout strong {
+  display: block;
+  font: var(--type-headline-large);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 /* Device screen and its own Android navigation, separate from app navigation. */
@@ -1777,6 +1812,10 @@ md-dialog {
   .segmented button {
     padding-inline: 6px;
     gap: 4px;
+  }
+  .timer-options button {
+    padding-inline: 2px;
+    gap: 2px;
   }
   .connection-label,
   .connection-chip .status-dot {

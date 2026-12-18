@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import WavyProgress from "./WavyProgress.vue";
 import type { MdSlider } from "@material/web/slider/slider.js";
 import { sliderBounds } from "../lib/slider-values";
 
@@ -12,6 +13,7 @@ const props = withDefaults(
     step?: number;
     disabled?: boolean;
     dragOnly?: boolean;
+    playing?: boolean;
     variant?: "standard" | "compact" | "progress";
     formatValue?: (value: number) => string;
   }>(),
@@ -175,5 +177,11 @@ onBeforeUnmount(() => {
     @keydown="keydown"
     @keyup="keyup"
     @focusout="active = false"
+  />
+  <WavyProgress
+    v-if="variant === 'progress' && !disabled"
+    class="played-track"
+    :value="max > min ? (draft - min) / (max - min) : 0"
+    :flat="!playing || active || draft >= max"
   />
 </template>

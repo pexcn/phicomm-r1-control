@@ -2,6 +2,7 @@
 import { useConfirmation } from "../lib/confirmation";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import AppIcon from "../components/AppIcon.vue";
+import WavyProgress from "../components/WavyProgress.vue";
 import EmptyState from "../components/EmptyState.vue";
 import { connected, notify, requestDevice, send, state } from "../lib/speaker";
 import { array, flag, object, type Data } from "../lib/protocol";
@@ -212,7 +213,8 @@ async function remove(row: Data) {
               }}</md-filled-tonal-button
             >
           </div>
-          <p class="hint" role="status">
+          <p class="hint scan-status" role="status">
+            <WavyProgress v-if="searching" class="waiting-indicator" circular />
             {{
               scanState === "finished"
                 ? "搜索已结束 · 结果仅保留在本次页面，设备不一定仍在附近。"
@@ -226,12 +228,6 @@ async function remove(row: Data) {
                       ? "音箱正在搜索，完成后可重新搜索本轮设备。"
                       : "点击“搜索设备”查看本轮发现的设备。"
             }}
-            <md-circular-progress
-              v-if="searching"
-              class="waiting-indicator"
-              indeterminate
-              aria-hidden="true"
-            />
           </p>
           <p v-if="scanError" class="notice error" role="alert">{{ scanError }}</p>
           <div v-if="!seen.length" class="small-empty">

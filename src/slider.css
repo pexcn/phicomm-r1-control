@@ -28,6 +28,10 @@
   --md-slider-handle-height: 28px;
   --app-slider-gap: 5px;
 }
+/* Only replace the played segment. Keep Material's handle and input. */
+:host(.slider-progress:not([disabled])) .track::after {
+  opacity: 0;
+}
 :host(.app-slider) .track::before,
 :host(.app-slider) .track::after {
   inset-inline: 24px;

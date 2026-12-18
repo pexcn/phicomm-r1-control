@@ -18,7 +18,6 @@ import "@material/web/menu/menu-item.js";
 import "@material/web/switch/switch.js";
 import { MdSlider } from "@material/web/slider/slider.js";
 import { MdOutlinedTextField } from "@material/web/textfield/outlined-text-field.js";
-import "@material/web/progress/circular-progress.js";
 import App from "./App.vue";
 import "./styles.css";
 import "./scrollbars.css";

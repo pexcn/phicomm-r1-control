@@ -112,6 +112,7 @@ export const state = reactive({
     interval: 333,
   },
   sleepUntil: 0,
+  sleepDuration: 0,
 });
 
 export const connected = computed(() => state.status === "connected");
@@ -657,19 +658,21 @@ export async function editQueue(
 export function cancelSleep(): void {
   clearTimeout(sleepTimer);
   state.sleepUntil = 0;
+  state.sleepDuration = 0;
 }
 export function sleep(minutes: number): void {
   cancelSleep();
   if (!connected.value || minutes <= 0) return;
   const session = state.session;
-  state.sleepUntil = Date.now() + minutes * 60000;
+  state.sleepDuration = minutes * 60000;
+  state.sleepUntil = Date.now() + state.sleepDuration;
   sleepTimer = setTimeout(() => {
     if (session === state.session && connected.value) {
       send(action(4, 2, -1, true));
       notify("已发送暂停播放指令。");
     }
-    state.sleepUntil = 0;
-  }, minutes * 60000);
+    cancelSleep();
+  }, state.sleepDuration);
 }
 
 export function musicApi(): URL {

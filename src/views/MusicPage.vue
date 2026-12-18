@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useConfirmation } from "../lib/confirmation";
 import AppDialog from "../components/AppDialog.vue";
+import WavyProgress from "../components/WavyProgress.vue";
 import AppSlider from "../components/AppSlider.vue";
 import VolumeSlider from "../components/VolumeSlider.vue";
 import MaterialState from "../components/MaterialState.vue";
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue";
 import AppIcon from "../components/AppIcon.vue";
 import EmptyState from "../components/EmptyState.vue";
 import TurntablePlayer from "../components/TurntablePlayer.vue";
@@ -54,14 +55,34 @@ const searchOpen = ref(false);
 const keyword = ref("");
 const source = ref("qq");
 const results = ref<Track[]>([]);
-const searching = ref(false);
+const searchRequest = shallowRef<AbortController>();
+const showSearchProgress = ref(false);
+watch(searchRequest, (request, _, onCleanup) => {
+  showSearchProgress.value = false;
+  if (!request) return;
+  const delay = setTimeout(() => (showSearchProgress.value = true), 300);
+  onCleanup(() => clearTimeout(delay));
+});
 const searched = ref(false);
 const searchError = ref("");
-let request: AbortController | null = null;
 let resultsSession = -1;
-let requestNumber = 0;
 const timerOpen = ref(false);
-const sleepMinutes = ref(30);
+const sleepMinutes = ref(state.sleepDuration / 60000 || 30);
+const remaining = ref(0);
+watch(
+  () => state.sleepUntil,
+  (until, _, onCleanup) => {
+    if (!until) return;
+    const tick = () => (remaining.value = Math.max(0, until - Date.now()));
+    tick();
+    const timer = setInterval(tick, 1000);
+    onCleanup(() => clearInterval(timer));
+  },
+  { immediate: true },
+);
+const sleepFraction = computed(() =>
+  state.sleepDuration ? remaining.value / state.sleepDuration : 0,
+);
 const queueOpen = ref(false);
 const queueHeading = ref<HTMLElement>();
 const queueRows = computed(() => {
@@ -78,21 +99,19 @@ const lightOpen = ref(false);
 watch(
   () => state.session,
   () => {
-    request?.abort();
-    ++requestNumber;
-    searching.value = false;
+    cancelSearch();
     results.value = [];
     searched.value = false;
   },
 );
 watch(searchOpen, (open) => {
-  if (!open) {
-    request?.abort();
-    ++requestNumber;
-    searching.value = false;
-  }
+  if (!open) cancelSearch();
 });
-onBeforeUnmount(() => request?.abort());
+function cancelSearch() {
+  searchRequest.value?.abort();
+  searchRequest.value = undefined;
+}
+onBeforeUnmount(cancelSearch);
 
 function jumpToQueue() {
   queueHeading.value?.focus();
@@ -112,12 +131,10 @@ async function toggleQueue(event: MouseEvent) {
 
 async function search() {
   if (!keyword.value.trim()) return;
-  request?.abort();
+  searchRequest.value?.abort();
   const controller = new AbortController();
-  request = controller;
-  const number = ++requestNumber;
+  searchRequest.value = controller;
   const session = state.session;
-  searching.value = true;
   searchError.value = "";
   results.value = [];
   searched.value = false;
@@ -130,15 +147,15 @@ async function search() {
     if (!response.ok) throw new Error(`音乐服务返回 ${response.status}`);
     const json = object(await response.json());
     if (numeric(json.code) !== 1) throw new Error(String(json.msg || "音乐服务未返回搜索结果"));
-    if (session !== state.session || controller.signal.aborted || number !== requestNumber) return;
+    if (session !== state.session || controller.signal.aborted) return;
     results.value = array(object(json.data).list).map(track);
     resultsSession = session;
     searched.value = true;
   } catch (error) {
-    if (controller.signal.aborted || number !== requestNumber) return;
+    if (controller.signal.aborted) return;
     searchError.value = `${(error as Error).message}。可在设置中检查音乐接口和跨域支持。`;
   } finally {
-    if (number === requestNumber) searching.value = false;
+    if (controller === searchRequest.value) searchRequest.value = undefined;
   }
 }
 
@@ -270,6 +287,7 @@ function setTimer() {
             ><AppSlider
               id="music-progress"
               variant="progress"
+              :playing="playbackView.spinning"
               :format-value="formatTime"
               aria-label="播放进度"
               :min="0"
@@ -401,7 +419,12 @@ function setTimer() {
           ><AppIcon name="arrow" />
         </button>
         <button class="card quick-card" @click="timerOpen = true">
-          <MaterialState /> <AppIcon name="clock" :size="28" /><span
+          <MaterialState />
+          <span v-if="state.sleepUntil" class="timer-face">
+            <WavyProgress circular :value="sleepFraction" />
+            <AppIcon name="clock" :size="20" />
+          </span>
+          <AppIcon v-else name="clock" :size="28" /><span
             ><strong>定时暂停</strong
             ><small>{{
               state.sleepUntil
@@ -451,7 +474,7 @@ function setTimer() {
           <md-select-option value="kuwo"
             ><div slot="headline">酷我音乐</div></md-select-option
           > </md-outlined-select
-        ><md-filled-button :disabled="searching || !keyword.trim()" @click="search"
+        ><md-filled-button :disabled="!!searchRequest || !keyword.trim()" @click="search"
           >搜索</md-filled-button
         >
       </form>
@@ -461,8 +484,8 @@ function setTimer() {
           keyword.trim()
         }}”</md-text-button
       >
-      <div v-if="searching" class="loading-state" role="status">
-        <md-circular-progress indeterminate />正在搜索…
+      <div v-if="showSearchProgress" class="loading-state" role="status">
+        <WavyProgress circular />正在搜索…
       </div>
       <p v-if="searchError" role="alert" class="notice error">{{ searchError }}</p>
       <p v-if="state.toast" role="status" class="notice">{{ state.toast }}</p>
@@ -499,8 +522,15 @@ function setTimer() {
   <AppDialog :open="timerOpen" @closed="timerOpen = false" aria-label="定时暂停"
     ><template #headline><div>定时暂停</div></template>
     <div slot="content" class="dialog-content">
-      <p class="muted">在指定时间后发送暂停播放指令。</p>
-      <div class="segmented" role="group" aria-label="定时暂停时长">
+      <div v-if="timerOpen && state.sleepUntil" class="timer-face">
+        <WavyProgress class="timer-ring" circular :value="sleepFraction" />
+        <div class="timer-readout" role="timer">
+          <strong>{{ formatTime(Math.ceil(remaining / 1000) * 1000) }}</strong
+          >剩余时间
+        </div>
+      </div>
+      <p v-else class="muted">在指定时间后发送暂停播放指令。</p>
+      <div class="segmented timer-options" role="group" aria-label="定时暂停时长">
         <button
           v-for="minutes in [15, 30, 60]"
           :key="minutes"
