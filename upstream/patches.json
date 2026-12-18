@@ -178,16 +178,16 @@
     },
     {
       "path": "js/r1_control.min.js",
-      "reason": "subdirectory deployment",
-      "old": "location.protocol+\"//\"+state.controlHost+\"/js/vconsole.min.js\"",
-      "new": "R1Upstream.assetUrl(\"js/vconsole.min.js\")",
+      "reason": "Resolve jQuery, vConsole and JMuxer under the snapshot",
+      "old": "location.protocol+\"//\"+state.controlHost+e",
+      "new": "R1Upstream.assetUrl(e.slice(1))",
       "count": 1
     },
     {
       "path": "js/r1_control.min.js",
       "reason": "subdirectory deployment",
-      "old": "location.protocol+\"//\"+state.controlHost+\"/jquery-3.6.0.min.js\"",
-      "new": "R1Upstream.assetUrl(\"jquery-3.6.0.min.js\")",
+      "old": "var e=new URL(location.href);e.pathname=\"adb\",",
+      "new": "var e=new URL(R1Upstream.assetUrl(\"adb/\"));",
       "count": 1
     },
     {
@@ -207,14 +207,14 @@
     {
       "path": "js/r1_control.min.js",
       "reason": "subdirectory deployment",
-      "old": "location.href=\"http://\"+state.controlHost+\"./config_wifi\"",
+      "old": "location.href=\"http://\"+state.controlHost+\"/config_wifi\"",
       "new": "location.href=R1Upstream.assetUrl(\"config_wifi/\")",
       "count": 1
     },
     {
       "path": "js/r1_control.min.js",
       "reason": "Keep local deployment free of group and registration banners",
-      "old": "var n=makeEl(\"div\",{id:\"qun_div\",style:window.screen.width>800?\"position:absolute;left:5px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%\":\"position:absolute;left:5px;z-index:1\",html:'<a id=\"qun\" target=\"_blank\" href=\"https://jq.qq.com/?_wv=1027&k=hTbg34eR\">交流群：772694950</a>'});if(ui.main.appendChild(n),\"string\"==typeof beian&&window.screen.width>800){var a=makeEl(\"div\",{id:\"beian_div\",style:\"position:relative\"});a.appendChild(makeEl(\"div\",{style:\"position:absolute;left:0;right:0;text-align:center\",html:'<a target=\"_blank\" href=\"https://beian.miit.gov.cn/\">'+beian+\"</a>\"})),ui.main.appendChild(a)}",
+      "old": "var i=makeEl(\"div\",{id:\"qun_div\",style:window.screen.width>800?\"position:absolute;left:5px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%\":\"position:absolute;left:5px;z-index:1\",html:'<a id=\"qun\" target=\"_blank\" href=\"https://jq.qq.com/?_wv=1027&k=hTbg34eR\">交流群：772694950</a>'});if(document.body.appendChild(i),\"string\"==typeof beian&&window.screen.width>800){var a=makeEl(\"div\",{id:\"beian_div\",style:\"position:relative\"});a.appendChild(makeEl(\"div\",{style:\"position:absolute;left:0;right:0;text-align:center\",html:'<a target=\"_blank\" href=\"https://beian.miit.gov.cn/\">'+beian+\"</a>\"})),ui.main.appendChild(a)}",
       "new": "",
       "count": 1
     },
@@ -234,9 +234,30 @@
     },
     {
       "path": "config_wifi/index.html",
-      "reason": "Prefer the bundled dependency",
-      "old": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js\"></script>",
-      "new": "<script src=\"../jquery-3.6.0.min.js\" onerror=\"this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js';document.head.appendChild(s)\"></script>",
+      "reason": "Keep the deployment protocol and port",
+      "old": "\t\t\t\t// 检查端口并重定向\n\t\t\t\tif (\n\t\t\t\t\t!window.plus &&\n\t\t\t\t\tlocation.protocol == \"https:\" &&\n\t\t\t\t\tlocation.port != 8080 &&\n\t\t\t\t\tlocation.host.length\n\t\t\t\t) {\n\t\t\t\t\tlocation.href =\n\t\t\t\t\t\t\"http://\" +\n\t\t\t\t\t\tlocation.host +\n\t\t\t\t\t\t\":8080\" +\n\t\t\t\t\t\tlocation.pathname +\n\t\t\t\t\t\tlocation.search;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "path": "config_wifi/index.html",
+      "reason": "Remember the deployment URL in the offline provisioning page",
+      "old": "const clone = document.documentElement.cloneNode(true);",
+      "new": "const clone = document.documentElement.cloneNode(true);\n\t\t\t\tclone.dataset.homeUrl = R1Upstream.assetUrl(\"?no_auto_connect\");\n\t\t\t\tclone.querySelector('script[src=\"../js/deployment.js\"]').remove();",
+      "count": 1
+    },
+    {
+      "path": "config_wifi/index.html",
+      "reason": "Return to the same deployment from the Android host",
+      "old": "location.href = \"http://r1.wxfsq.com/?no_auto_connect\";",
+      "new": "location.href = document.documentElement.dataset.homeUrl || R1Upstream.assetUrl(\"?no_auto_connect\");",
+      "count": 1
+    },
+    {
+      "path": "device_scan.html",
+      "reason": "Return to the snapshot after scanning",
+      "old": "location.pathname = \"\";",
+      "new": "location.href = R1Upstream.baseUrl;",
       "count": 1
     },
     {

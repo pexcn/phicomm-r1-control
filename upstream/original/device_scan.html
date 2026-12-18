@@ -8,431 +8,81 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <style>
-      * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
-            color: #fff;
-            min-height: 100vh;
-            padding: 0px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        h1 {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #00c9ff, #92fe9d);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.8;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-            margin-bottom: 30px;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            color: #4fc3f7;
-        }
-
-        .card-title i {
-            margin-right: 12px;
-            font-size: 1.8rem;
-        }
-
-        .controls {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        button {
-            flex: 1;
-            padding: 15px 20px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn-scan {
-            background: linear-gradient(90deg, #00c9ff, #92fe9d);
-            color: #1a2a6c;
-        }
-
-        .btn-stop {
-            background: linear-gradient(90deg, #ff416c, #ff4b2b);
-            color: white;
-        }
-
-        .btn-home {
-            background: rgba(255, 255, 255, 0.1);
-		    color: #fff;
-        }
-
-        .btn-mode {
-            background: linear-gradient(45deg, #3498db, #2980b9);
-            color: white;
-        }
-
-        button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            transform: none;
-            cursor: not-allowed;
-        }
-
-        .status {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-
-        .status-indicator {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            margin-right: 12px;
-        }
-
-        .idle {
-            background: #aaa;
-        }
-
-        .scanning {
-            background: #00e676;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; }
-            100% { opacity: 0.6; }
-        }
-
-        .mode-tabs {
-            display: flex;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 50px;
-            padding: 5px;
-            margin-bottom: 20px;
-        }
-
-        .mode-tab {
-            flex: 1;
-            padding: 10px;
-            text-align: center;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .mode-tab.active {
-            background: rgba(0, 201, 255, 0.3);
-            font-weight: bold;
-        }
-
-        .devices-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-
-        .device-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .device-card.new {
-            animation: highlight 1s ease;
-        }
-
-        .device-card:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateX(5px);
-        }
-
-        .device-card.active {
-            background: rgba(52, 152, 219, 0.2);
-        }
-
-        .device-icon {
-            font-size: 2.2rem;
-            min-width: 60px;
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 201, 255, 0.2);
-            border-radius: 50%;
-            margin-right: 20px;
-        }
-
-        .device-info {
-            flex: 1;
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .device-name {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 90%;
-        }
-
-        .device-host {
-            font-size: 1rem;
-            opacity: 0.8;
-            max-width: 98%;
-        }
-
-        .device-ip {
-            font-size: 1rem;
-            opacity: 0.8;
-        }
-
-        .device-type {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-top: 8px;
-            background: rgba(146, 254, 157, 0.2);
-        }
-
-        .device-protocol {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-top: 8px;
-            background: rgba(255, 204, 0, 0.2);
-        }
-
-        .device-details {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: none;
-            max-width: 90%;
-        }
-
-        .device-details p {
-            margin: 8px 0;
-            font-size: 0.95rem;
-            word-break: break-all;
-        }
-
-        .device-details strong {
-            display: inline-block;
-            min-width: 30px;
-            color: #4fc3f7;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-
-        /* 滚动条样式 */
-        .devices-list::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .devices-list::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-        }
-
-        .devices-list::-webkit-scrollbar-thumb {
-            background: rgba(0, 201, 255, 0.5);
-            border-radius: 4px;
-        }
-
-        @keyframes highlight {
-            0% {
-                background: rgba(46, 204, 113, 0.3);
-                transform: scale(1.05);
-            }
-            100% {
-                background: rgba(255, 255, 255, 0.1);
-                transform: scale(1);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .btn-group {
-                flex-direction: column;
-            }
-
-            .device-name {
-                font-size: 1.1rem;
-                white-space: normal;
-            }
-        }
-    </style>
+    <!-- 与控制主页完全一致：直接复用主页样式 + 子页共享组件。
+         手机 webview 会启发式缓存无 Cache-Control 的资源，加 ?t 时间戳穿透缓存 -->
+    <script>
+      var _cssT = Date.now();
+      document.write('<link rel="stylesheet" href="new_r1_control.css?t=' + _cssT + '" />');
+      document.write('<link rel="stylesheet" href="sub_pages.css?t=' + _cssT + '" />');
+    </script>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <h1><i class="fas fa-wifi"></i> 网络设备扫描工具</h1>
-      </header>
+    <div class="control_page">
+      <div class="control_section page_header">
+        <h1 class="page_title"><i class="fas fa-wifi"></i>网络设备扫描工具</h1>
+        <p class="control_hint">一键扫描局域网内的 DLNA / AirPlay / MiPlay 设备</p>
+      </div>
 
-      <div class="dashboard">
-        <div class="card">
-          <div class="card-title">
-            <i class="fas fa-network-wired"></i> 网络控制面板
-          </div>
-          <div class="controls">
-            <div class="mode-tabs">
-              <div class="mode-tab active" data-mode="dlna">DLNA设备扫描</div>
-              <div class="mode-tab" data-mode="airplay">AirPlay设备扫描</div>
-            </div>
-
-            <p id="mode-description">
-              点击下方按钮开始扫描网络中的DLNA设备。扫描可能需要几秒钟时间，请耐心等待。
-            </p>
-
-            <div class="btn-group">
-              <button id="scanBtn" class="btn-scan">
-                <i class="fas fa-search"></i> 开始扫描
-              </button>
-              <button id="stopBtn" class="btn-stop" disabled>
-                <i class="fas fa-stop"></i> 停止扫描
-              </button>
-              <button id="backHomeBtn" class="btn-home">
-                <i class="fas fa-home"></i> 返回首页
-              </button>
-            </div>
-
-            <div class="status">
-              <div id="statusIndicator" class="status-indicator idle"></div>
-              <span id="statusText">等待环境初始化...</span>
-            </div>
-          </div>
+      <div class="control_section">
+        <div class="control_section_title">
+          <i class="fas fa-network-wired"></i>扫描控制
         </div>
 
-        <div class="card" style="grid-column: 1 / -1">
-          <div class="card-title">
-            <i class="fas fa-laptop"></i> 发现的设备列表
-          </div>
-          <div class="devices-list" id="devicesList"></div>
+        <p class="control_hint" id="mode-description">
+          点击"开始扫描"后同时搜索 DLNA、AirPlay 与 MiPlay 设备，扫描约需 10 秒，请耐心等待。
+        </p>
+
+        <div class="control_actions">
+          <button id="scanBtn" class="btn btn-scan">
+            <i class="fas fa-search"></i> 开始扫描
+          </button>
+          <button id="stopBtn" class="btn btn-stop" disabled>
+            <i class="fas fa-stop"></i> 停止扫描
+          </button>
+          <button id="backHomeBtn" class="btn">
+            <i class="fas fa-home"></i> 返回首页
+          </button>
+        </div>
+
+        <div class="control_status status-row" id="scanStatus">
+          <span id="statusIndicator" class="status-dot idle"></span>
+          <span id="statusText">等待环境初始化...</span>
         </div>
       </div>
 
-      <footer>
-        <p>网络设备扫描工具 - 支持DLNA和AirPlay协议</p>
-      </footer>
+      <div class="control_section">
+        <div class="control_section_title">
+          <i class="fas fa-laptop"></i>发现的设备列表
+        </div>
+        <div class="devices-list" id="devicesList"></div>
+      </div>
+
+      <div class="page_footer">
+        网络设备扫描工具 - 支持DLNA / AirPlay / MiPlay协议
+      </div>
     </div>
 
     <script>
       // 全局变量
-      let currentMode = "dlna"; // 'dlna' 或 'airplay'
       let isSearching = false;
-      let devices = [];
       let dlnaSocket = null;
       let multicastLock = null;
       let receiveLoopTimeout = null;
-      let discoveredDevices = new Set();
+      let discoveredUsns = new Set();      // DLNA SSDP 去重（按 USN）
+      let discoveredLocations = new Set(); // DLNA 去重（按描述文档 URL）
       let nsdManager = null;
-      let discoveryListeners = {};
-      let airPlayDiscoveredDevices = new Set();
+      let discoveryListeners = {};         // serviceType -> listener
+      let devicesByIp = new Map();         // ip -> { info, protocols }（同 IP 多协议合并为一台设备）
+      let scanDeadlineTimer = null;        // 扫描总窗口计时器
+      const resolvedKeys = new Set();      // NSD 解析结果去重（IP+服务类型）
+
+      // NSD 服务类型 → 协议（AirPlay 与 MiPlay 一起走 mDNS/NSD 扫描；
+      // _mi-connect._udp 与项目 LanDeviceScanner 扫描的服务一致）
+      const NSD_SERVICE_TYPES = [
+        { type: "_airplay._tcp.", protocol: "AirPlay", deviceType: "AirPlay设备", icon: "fas fa-tv" },
+        { type: "_raop._tcp.", protocol: "AirPlay", deviceType: "AirPlay音频设备", icon: "fas fa-music" },
+        { type: "_mi-connect._udp.", protocol: "MiPlay", deviceType: "MiPlay设备", icon: "fas fa-mobile-alt" },
+      ];
 
       // DOM元素
       const scanBtn = document.getElementById("scanBtn");
@@ -440,97 +90,80 @@
       const statusIndicator = document.getElementById("statusIndicator");
       const statusText = document.getElementById("statusText");
       const devicesList = document.getElementById("devicesList");
-      const modeTabs = document.querySelectorAll(".mode-tab");
       const modeDescription = document.getElementById("mode-description");
 
-      // 更新状态显示
-      function updateStatus(text, isScanning) {
-        statusText.textContent = text;
-        statusIndicator.className =
-          "status-indicator " + (isScanning ? "scanning" : "idle");
-        scanBtn.disabled = isScanning;
-        stopBtn.disabled = !isScanning;
+      // 网络来源文本(设备名/厂商/USN/URL等)统一转义后再进 innerHTML，防注入
+      function escapeHtml(value) {
+        if (value === undefined || value === null) return "";
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
-      // 切换扫描模式
-      function setScanMode(mode) {
-        if (isSearching) {
-          stopDiscovery();
-        }
-
-        currentMode = mode;
-
-        // 更新选项卡状态
-        modeTabs.forEach((tab) => {
-          if (tab.dataset.mode === mode) {
-            tab.classList.add("active");
-          } else {
-            tab.classList.remove("active");
-          }
-        });
-
-        // 更新描述文本
-        if (mode === "dlna") {
-          modeDescription.textContent =
-            "点击下方按钮开始扫描网络中的DLNA设备。扫描可能需要几秒钟时间，请耐心等待。";
+      // 更新状态显示（state='error' 时状态条转主页 error 配色）
+      function updateStatus(text, scanning, state) {
+        statusText.textContent = text;
+        statusIndicator.className =
+          "status-dot " + (scanning ? "scanning" : "idle");
+        const box = document.getElementById("scanStatus");
+        if (state === "error") {
+          box.setAttribute("data-state", "error");
         } else {
-          modeDescription.textContent =
-            "点击下方按钮开始扫描网络中的AirPlay设备。扫描可能需要几秒钟时间，请耐心等待。";
+          box.removeAttribute("data-state");
         }
+        scanBtn.disabled = scanning;
+        stopBtn.disabled = !scanning;
+      }
 
-        // 清空设备列表
-        devicesList.innerHTML = "";
+      // 占位卡片
+      function buildPlaceholderCard() {
         const deviceCard = document.createElement("div");
         deviceCard.className = "device-card";
         deviceCard.innerHTML = `
-                    <div class="device-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <div class="device-info">
-                        <div class="device-name">等待扫描结果</div>
-                        <div class="device-ip">点击"开始扫描"按钮发现网络设备</div>
-                        <div class="device-type">状态: 就绪</div>
-                    </div>
-                `;
-        devicesList.appendChild(deviceCard);
-        devices = [];
-        discoveredDevices.clear();
-        airPlayDiscoveredDevices.clear();
-
-        updateStatus("就绪 - 点击开始扫描按钮", false);
+          <div class="device-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="device-info">
+            <div class="device-name">等待扫描结果</div>
+            <div class="device-ip">点击"开始扫描"按钮发现网络设备</div>
+            <div class="device-type">状态: 就绪</div>
+          </div>
+        `;
+        return deviceCard;
       }
 
-      // 开始设备发现
+      // 恢复占位卡片
+      function resetDeviceList() {
+        devicesByIp.clear();
+        discoveredUsns.clear();
+        discoveredLocations.clear();
+        devicesList.innerHTML = "";
+        devicesList.appendChild(buildPlaceholderCard());
+      }
+
+      // 开始设备发现：DLNA(SSDP) + AirPlay + MiPlay(NSD) 并行
       function startDiscovery() {
         if (isSearching) return;
 
         isSearching = true;
-        discoveredDevices.clear();
-        airPlayDiscoveredDevices.clear();
-        devices = [];
+        resetDeviceList();
 
-        // 清空设备列表
-        while (devicesList.children.length > 0) {
-          devicesList.removeChild(devicesList.lastChild);
-        }
-
-        // 根据当前模式调用相应的扫描函数
-        if (currentMode === "dlna") {
-          updateStatus("正在初始化DLNA设备扫描...", true);
-          setTimeout(discoverDLNADevices, 500);
-        } else {
-          updateStatus("正在初始化AirPlay设备扫描...", true);
-          setTimeout(discoverAirPlayDevices, 500);
-        }
+        updateStatus("正在初始化设备扫描...", true);
+        // 扫描总窗口：DLNA(SSDP) 收满 10s 后统一收尾（NSD 无自然结束点，由窗口统一停止）
+        scanDeadlineTimer = setTimeout(completeDiscovery, 10500);
+        setTimeout(discoverDLNADevices, 300);
+        setTimeout(discoverNsdDevices, 300);
       }
 
-      // 发现DLNA设备
+      // ---------- DLNA（SSDP 组播） ----------
       function discoverDLNADevices() {
         if (!isSearching) return;
 
         try {
           // 导入必要的Java类
-          const Context = plus.android.importClass("android.content.Context");
           const InetAddress = plus.android.importClass("java.net.InetAddress");
           const DatagramSocket = plus.android.importClass(
             "java.net.DatagramSocket"
@@ -568,7 +201,7 @@
           // 发送搜索请求
           dlnaSocket.send(sendPacket);
 
-          // 设置超时
+          // 设置接收超时
           dlnaSocket.setSoTimeout(600);
 
           // 准备接收缓冲区
@@ -580,10 +213,8 @@
           // 记录开始时间
           const startTime = Date.now();
 
-          // 更新状态
-          updateStatus("正在扫描网络中的DLNA设备...", true);
-
-          // 持续接收响应
+          // 持续接收响应（600ms无响应会抛超时，属正常：在10s窗口内继续等待，
+          // 窗口结束或已停止才收尾，避免扫描在首个超时就被提前终止）
           const receiveLoop = () => {
             if (!isSearching || Date.now() - startTime >= 10000) {
               completeDiscovery();
@@ -600,18 +231,17 @@
                 address.getHostAddress(),
                 address.getHostName()
               );
-              receiveLoopTimeout = setTimeout(receiveLoop, 100);
             } catch (e) {
               console.log(e);
-              completeDiscovery();
             }
+            receiveLoopTimeout = setTimeout(receiveLoop, 100);
           };
 
           receiveLoopTimeout = setTimeout(receiveLoop, 0);
         } catch (e) {
           console.error("SSDP错误: ", e);
-          updateStatus("SSDP错误: " + e.message, false);
-          completeDiscovery();
+          // SSDP 通道失败不影响 NSD 通道，扫描窗口内继续等 AirPlay/MiPlay
+          updateStatus("SSDP错误: " + e.message + "，继续扫描中...", true);
         }
       }
 
@@ -637,38 +267,39 @@
         if (device.headers["ST"] || device.headers["USN"]) {
           const usn = device.headers["USN"];
 
-          // 检查是否是新设备
-          if (!discoveredDevices.has(usn)) {
-            discoveredDevices.add(usn);
+          if (!usn || discoveredUsns.has(usn)) return;
+          discoveredUsns.add(usn);
 
-            // 提取设备信息
-            const deviceInfo = {
-              ip: ip,
-              host: host,
-              usn: usn,
-              location: device.headers["LOCATION"] || "",
-              server: device.headers["SERVER"] || "",
-              type: determineDLNADeviceType(device.headers["SERVER"]),
-              name: extractDLNADeviceName(device.headers["SERVER"]),
-              model: extractDLNADeviceModel(device.headers["SERVER"]),
-              manufacturer: extractDLNAManufacturer(device.headers["SERVER"]),
-              protocol: "DLNA",
-            };
+          // 提取设备信息（保留完整 SSDP 响应头，详情页全部展示）
+          const deviceInfo = {
+            ip: ip,
+            host: host,
+            usn: usn,
+            location: device.headers["LOCATION"] || "",
+            server: device.headers["SERVER"] || "",
+            headers: device.headers,
+            type: determineDLNADeviceType(device.headers["SERVER"]),
+            name: extractDLNADeviceName(device.headers["SERVER"]),
+            model: extractDLNADeviceModel(device.headers["SERVER"]),
+            manufacturer: extractDLNAManufacturer(device.headers["SERVER"]),
+            protocol: "DLNA",
+          };
 
-            if (devices.find((info) => info.location === deviceInfo.location))
-              return;
+          if (
+            deviceInfo.location &&
+            discoveredLocations.has(deviceInfo.location)
+          )
+            return;
+          if (deviceInfo.location) discoveredLocations.add(deviceInfo.location);
 
-            // 添加到设备列表
-            devices.push(deviceInfo);
-            fetchDLNADeviceDetails(deviceInfo);
-          }
+          fetchDLNADeviceDetails(deviceInfo);
         }
       }
 
       // 获取DLNA设备详细信息
       function fetchDLNADeviceDetails(deviceInfo) {
         if (!deviceInfo.location) {
-          addDeviceToList(deviceInfo);
+          registerDevice(deviceInfo);
           return;
         }
 
@@ -702,8 +333,7 @@
               }
             }
 
-            // 添加到设备列表
-            addDeviceToList(deviceInfo);
+            registerDevice(deviceInfo);
           }
         };
 
@@ -712,7 +342,7 @@
           xhr.send();
         } catch (e) {
           console.error("获取设备描述失败: ", e);
-          addDeviceToList(deviceInfo);
+          registerDevice(deviceInfo);
         }
       }
 
@@ -802,12 +432,9 @@
         return serverHeader.split(" ")[0] || "未知";
       }
 
-      // 发现AirPlay设备
-      function discoverAirPlayDevices() {
+      // ---------- AirPlay / MiPlay（NSD mDNS 扫描） ----------
+      function discoverNsdDevices() {
         if (!isSearching) return;
-
-        // 清空设备列表
-        devicesList.innerHTML = "";
 
         try {
           const Context = plus.android.importClass("android.content.Context");
@@ -821,47 +448,39 @@
           nsdManager = context.getSystemService(Context.NSD_SERVICE);
 
           if (nsdManager === null) {
-            updateStatus("错误: 无法获取NSD服务", false);
-            return false;
+            console.error("无法获取NSD服务");
+            updateStatus("错误: 无法获取NSD服务，继续扫描中...", true);
+            return;
           }
 
-          // AirPlay服务类型
-          const serviceTypes = ["_airplay._tcp.", "_raop._tcp."];
-
-          // 为每种服务类型创建监听器
-          serviceTypes.forEach((type) => {
-            if (!discoveryListeners[type]) {
-              discoveryListeners[type] = createDiscoveryListener(type);
+          // 为每种服务类型创建监听器并启动发现
+          NSD_SERVICE_TYPES.forEach((cfg) => {
+            if (discoveryListeners[cfg.type]) return;
+            const listener = createDiscoveryListener(cfg);
+            discoveryListeners[cfg.type] = listener;
+            try {
+              nsdManager.discoverServices(
+                cfg.type,
+                NsdManager.PROTOCOL_DNS_SD,
+                listener
+              );
+            } catch (e) {
+              console.error(
+                "启动发现失败[" + cfg.type + "]: " + (e.message || e)
+              );
+              delete discoveryListeners[cfg.type];
             }
           });
 
-          try {
-            const NsdManager = plus.android.importClass(
-              "android.net.nsd.NsdManager"
-            );
-
-            // 启动所有服务类型的发现
-            serviceTypes.forEach((type) => {
-              nsdManager.discoverServices(
-                type,
-                NsdManager.PROTOCOL_DNS_SD,
-                discoveryListeners[type]
-              );
-            });
-
-            updateStatus("正在扫描网络中的AirPlay设备...", true);
-          } catch (e) {
-            console.error("发现服务失败: " + (e.message || e));
-            updateStatus("发现服务失败: " + (e.message || e), false);
-          }
+          updateStatus(`已发现 ${devicesByIp.size} 台设备，扫描中...`, true);
         } catch (e) {
           console.error("初始化NSD失败: " + (e.message || e));
-          updateStatus("初始化失败: " + (e.message || e), false);
+          updateStatus("NSD初始化失败: " + (e.message || e) + "，继续扫描中...", true);
         }
       }
 
-      // 创建AirPlay发现监听器
-      function createDiscoveryListener(serviceType) {
+      // 创建NSD发现监听器
+      function createDiscoveryListener(cfg) {
         return plus.android.implements(
           "android.net.nsd.NsdManager$DiscoveryListener",
           {
@@ -885,7 +504,6 @@
                         plus.android.importClass(resolvedService);
                         const host = resolvedService.getHost();
                         const port = resolvedService.getPort();
-                        const attributes = resolvedService.getAttributes();
 
                         plus.android.importClass(host);
                         const hostAddress = host.getHostAddress();
@@ -894,23 +512,25 @@
                           "服务解析成功: " + serviceName + " - " + hostAddress
                         );
 
-                        // 生成设备唯一标识（IP+服务类型）
-                        const deviceId = `${hostAddress}-${serviceType}`;
+                        if (!hostAddress) return;
 
-                        // 检查是否已发现此设备
-                        if (!airPlayDiscoveredDevices.has(deviceId)) {
-                          airPlayDiscoveredDevices.add(deviceId);
+                        // 读取 TXT 记录（AirPlay 的 deviceid/features、MiPlay 的能力位等）
+                        const attributes = readNsdAttributes(resolvedService);
 
-                          // 添加到设备列表
-                          addDeviceToList({
-                            name: cleanAirPlayDeviceName(serviceName),
-                            ip: hostAddress,
-                            type: determineAirPlayDeviceType(serviceType),
-                            port: port,
-                            protocol: "AirPlay",
-                            serviceType: serviceType,
-                          });
-                        }
+                        // 同一 IP+服务类型 只登记一次
+                        const deviceId = `${hostAddress}-${cfg.type}`;
+                        if (resolvedKeys.has(deviceId)) return;
+                        resolvedKeys.add(deviceId);
+
+                        registerDevice({
+                          name: cleanDeviceName(serviceName),
+                          ip: hostAddress,
+                          type: cfg.deviceType,
+                          port: port,
+                          protocol: cfg.protocol,
+                          serviceType: serviceType,
+                          attributes: attributes,
+                        });
                       },
                       onResolveFailed: function (service, errorCode) {
                         console.log(
@@ -949,176 +569,229 @@
         );
       }
 
-      // 清理AirPlay设备名称（去除mac@前缀）
-      function cleanAirPlayDeviceName(name) {
+      // 清理 NSD 设备名称（去除 mac@ / MIID@ 前缀）
+      function cleanDeviceName(name) {
         if (!name) return "未知设备";
 
-        // 去除mac@前缀
         if (name.includes("@")) {
-          return name.split("@").pop();
+          return name.split("@").pop() || name;
         }
 
         return name;
       }
 
-      // 确定AirPlay设备类型
-      function determineAirPlayDeviceType(serviceType) {
-        if (serviceType.includes("airplay")) return "AirPlay设备";
-        if (serviceType.includes("raop")) return "AirPlay音频设备";
-        return "网络设备";
+      // 读取 NSD TXT 记录（AirPlay deviceid/features、MiPlay 能力位等）；
+      // plus 桥接的 Map/byte[] 转换不可靠，失败时降级返回 null，不影响设备登记
+      function readNsdAttributes(resolvedService) {
+        try {
+          const attrs = resolvedService.getAttributes();
+          if (!attrs) return null;
+          plus.android.importClass(attrs);
+          const keyArr = attrs.keySet().toArray();
+          const JavaString = plus.android.importClass("java.lang.String");
+          const result = {};
+          for (let i = 0; i < keyArr.length; i++) {
+            const key = String(keyArr[i]);
+            if (!key) continue;
+            const raw = attrs.get(keyArr[i]);
+            let value = "";
+            try {
+              value = new JavaString(raw, "UTF-8");
+            } catch (e) {
+              try { value = String(raw); } catch (e2) { value = ""; }
+            }
+            // byte[] 转换失败时 String(raw) 会得到 "[B@哈希" 这类无效值，丢弃
+            if (value && !/^\[B@/.test(value)) result[key] = value;
+          }
+          return Object.keys(result).length ? result : null;
+        } catch (e) {
+          console.log("读取TXT记录失败: " + (e.message || e));
+          return null;
+        }
       }
 
-      // 添加设备到列表
-      function addDeviceToList(deviceInfo) {
-        // 根据设备类型选择图标
-        let iconClass = "fas fa-laptop";
-        let deviceType = deviceInfo.type || "网络设备";
+      // ---------- 设备登记与渲染 ----------
+      // 选择设备图标
+      function getDeviceIcon(info) {
+        const type = info.type || "";
+        if (type.includes("电视")) return "fas fa-tv";
+        if (type.includes("音箱") || type.includes("音频")) return "fas fa-music";
+        if (type.includes("MiPlay")) return "fas fa-mobile-alt";
+        if (type.includes("服务器")) return "fas fa-server";
+        if (type.includes("游戏")) return "fas fa-gamepad";
+        return "fas fa-laptop";
+      }
 
-        if (deviceInfo.type && deviceInfo.type.includes("电视")) {
-          iconClass = "fas fa-tv";
-        } else if (deviceInfo.type && deviceInfo.type.includes("服务器")) {
-          iconClass = "fas fa-server";
-        } else if (deviceInfo.type && deviceInfo.type.includes("音箱")) {
-          iconClass = "fas fa-server";
-        } else if (deviceInfo.type && deviceInfo.type.includes("游戏")) {
-          iconClass = "fas fa-gamepad";
-        } else if (deviceInfo.protocol === "AirPlay") {
-          iconClass = "fas fa-server";
+      // 合并同 IP 设备信息：已有真实名称/具体类型时不被通用值覆盖
+      function mergeDeviceInfo(prev, next) {
+        const merged = Object.assign({}, prev, next);
+
+        if (
+          prev.name && prev.name !== "未知设备" &&
+          (!next.name || next.name === "未知设备")
+        ) {
+          merged.name = prev.name;
         }
-        // 处理长名称
-        const deviceName = deviceInfo.name || deviceInfo.model || "未知设备";
-
-
-        let deviceCard = document.getElementById(deviceInfo.ip);
-        if (deviceCard) {
-            deviceCard.className = "device-card new";
-            deviceCard.querySelector('.device-details').insertAdjacentHTML('beforebegin', `<div class="device-type">类型: ${deviceType}</div>`);
-            deviceCard.querySelector('.device-details').insertAdjacentHTML('beforeend', `<hr/>${
-                          deviceInfo.manufacturer
-                            ? `<p><strong>厂商:</strong> ${deviceInfo.manufacturer}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.model
-                            ? `<p><strong>型号:</strong> ${deviceInfo.model}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.usn
-                            ? `<p><strong>标识:</strong> ${deviceInfo.usn}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.location
-                            ? `<p><strong>URL:</strong> ${deviceInfo.location}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.port
-                            ? `<p><strong>端口:</strong> ${deviceInfo.port}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.serviceType
-                            ? `<p><strong>服务:</strong> ${deviceInfo.serviceType}</p>`
-                            : ""
-                        }
-            `);
-            // 移除new类动画
-            setTimeout(() => {
-            deviceCard.classList.remove("new");
-            }, 1000);
-            return;
+        if (
+          prev.type && prev.type !== "其他" && prev.type !== "网络设备" &&
+          (!next.type || next.type === "其他" || next.type === "网络设备")
+        ) {
+          merged.type = prev.type;
         }
-        deviceCard = document.createElement("div");
-        deviceCard.className = "device-card new";
-        deviceCard.id = deviceInfo.ip;
+        ["manufacturer", "model", "host", "server", "usn", "location", "port", "serviceType"].forEach(
+          (key) => {
+            if (!merged[key] && prev[key]) merged[key] = prev[key];
+          }
+        );
+        // TXT 记录与 SSDP 响应头按键合并（多协议共同发现时信息互补）
+        ["attributes", "headers"].forEach((key) => {
+          if (prev[key] || next[key]) {
+            merged[key] = Object.assign({}, prev[key], next[key]);
+          }
+        });
+        return merged;
+      }
 
-        deviceCard.innerHTML = `
-                <div class="device-icon">
-                    <i class="${iconClass}"></i>
-                </div>
-                <div class="device-info">
-                    <div class="device-name" title="${deviceName}">${deviceName}</div>
-                    <div class="device-ip">IP: ${deviceInfo.ip}</div>
-                    <div class="device-type">类型: ${deviceType}</div>
-                    <!--<div class="device-protocol">协议: ${
-                      deviceInfo.protocol
-                    }</div>-->
-                    <div class="device-details">
-                        ${
-                          deviceInfo.manufacturer
-                            ? `<p><strong>厂商:</strong> ${deviceInfo.manufacturer}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.model
-                            ? `<p><strong>型号:</strong> ${deviceInfo.model}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.usn
-                            ? `<p><strong>标识:</strong> ${deviceInfo.usn}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.location
-                            ? `<p><strong>URL:</strong> ${deviceInfo.location}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.port
-                            ? `<p><strong>端口:</strong> ${deviceInfo.port}</p>`
-                            : ""
-                        }
-                        ${
-                          deviceInfo.serviceType
-                            ? `<p><strong>服务:</strong> ${deviceInfo.serviceType}</p>`
-                            : ""
-                        }
-                    </div>
-                </div>
-            `;
+      // 登记一台设备（同 IP 合并，刷新卡片与计数）
+      function registerDevice(deviceInfo) {
+        if (!deviceInfo || !deviceInfo.ip) return;
 
-        // 添加点击事件
-        deviceCard.addEventListener("click", function () {
-          const details = this.querySelector(".device-details");
-
-          // 移除其他设备的active类
-          document.querySelectorAll(".device-card").forEach((card) => {
-            if (card == this) return;
-            card.classList.remove("active");
-            const details = card.querySelector(".device-details");
-            if (details && details.style) details.style.display = "none";
+        const existing = devicesByIp.get(deviceInfo.ip);
+        if (existing) {
+          existing.info = mergeDeviceInfo(existing.info, deviceInfo);
+          existing.protocols.add(deviceInfo.protocol);
+          renderDeviceCard(deviceInfo.ip, true);
+        } else {
+          devicesByIp.set(deviceInfo.ip, {
+            info: deviceInfo,
+            protocols: new Set([deviceInfo.protocol]),
           });
+          renderDeviceCard(deviceInfo.ip, false);
+        }
 
-          // 切换当前设备的active状态
-          if (this.classList.contains("active")) {
-            this.classList.remove("active");
-            details.style.display = "none";
-          } else {
-            this.classList.toggle("active");
-            details.style.display = "block";
+        if (isSearching) {
+          updateStatus(`已发现 ${devicesByIp.size} 台设备，扫描中...`, true);
+        }
+      }
+
+      // 基础详情字段的中文标签（按展示顺序）
+      const DETAIL_FIELD_LABELS = [
+        ["manufacturer", "厂商"],
+        ["model", "型号"],
+        ["host", "主机名"],
+        ["server", "SERVER"],
+        ["usn", "标识"],
+        ["location", "URL"],
+        ["port", "端口"],
+        ["serviceType", "服务"],
+      ];
+      // 生成设备卡片内部结构（新增与合并更新共用，全部字段经转义）。
+      // 详情 = 基础服务信息字段 + NSD TXT 记录（不含 SSDP/HTTP 响应头）
+      function buildDeviceCardInner(entry) {
+        const info = entry.info;
+        const deviceName = escapeHtml(info.name || info.model || "未知设备");
+        const protocolChips = Array.from(entry.protocols)
+          .map(
+            (p) => `<div class="device-protocol">协议: ${escapeHtml(p)}</div>`
+          )
+          .join("");
+
+        const entries = [];
+        DETAIL_FIELD_LABELS.forEach(([key, label]) => {
+          const v = info[key];
+          if (v !== undefined && v !== null && v !== "") {
+            entries.push([label, v]);
+          }
+        });
+        Object.entries(info.attributes || {}).forEach(([k, v]) => {
+          if (v !== undefined && v !== null && v !== "") {
+            entries.push(["TXT " + k, v]);
           }
         });
 
-        // 添加到列表顶部
-        devicesList.insertBefore(deviceCard, devicesList.firstChild);
+        const fields = entries
+          .map(
+            ([label, v]) =>
+              `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(v)}</p>`
+          )
+          .join("");
 
-        // 移除new类动画
+        return `
+          <div class="device-icon">
+            <i class="${getDeviceIcon(info)}"></i>
+          </div>
+          <div class="device-info">
+            <div class="device-name" title="${deviceName}">${deviceName}</div>
+            <div class="device-ip">IP: ${escapeHtml(info.ip)}</div>
+            <div class="device-type">类型: ${escapeHtml(info.type || "网络设备")}</div>
+            ${protocolChips}
+            <div class="device-details">${fields}</div>
+          </div>
+        `;
+      }
+
+      // 渲染（新建或原位更新）设备卡片
+      function renderDeviceCard(ip, isUpdate) {
+        const entry = devicesByIp.get(ip);
+        if (!entry) return;
+
+        const cardId = "dev_" + ip;
+        let deviceCard = document.getElementById(cardId);
+        if (!deviceCard) {
+          deviceCard = document.createElement("div");
+          deviceCard.className = "device-card new";
+          deviceCard.id = cardId;
+
+          // 点击事件：手风琴式展开详情（同时只展开一张卡）
+          deviceCard.addEventListener("click", function () {
+            const wasActive = this.classList.contains("active");
+            document
+              .querySelectorAll(".device-card.active")
+              .forEach((card) => {
+                card.classList.remove("active");
+                const details = card.querySelector(".device-details");
+                if (details) details.style.display = "none";
+              });
+            if (!wasActive) {
+              this.classList.add("active");
+              const details = this.querySelector(".device-details");
+              if (details) details.style.display = "block";
+            }
+          });
+        }
+
+        // 占位卡仍是首张时先移除
+        const placeholder = devicesList.querySelector(".device-card:not([id])");
+        if (placeholder) placeholder.remove();
+
+        deviceCard._info = entry;
+        deviceCard.className = isUpdate ? "device-card new" : "device-card";
+        deviceCard.innerHTML = buildDeviceCardInner(entry);
+
+        if (!deviceCard.parentNode) {
+          devicesList.insertBefore(deviceCard, devicesList.firstChild);
+        }
+
+        // 高亮动画结束后移除 new 类
         setTimeout(() => {
           deviceCard.classList.remove("new");
         }, 1000);
       }
 
-      // 完成发现
+      // 完成发现（窗口结束或用户停止后共用；幂等）
       function completeDiscovery() {
+        if (!isSearching) return;
         isSearching = false;
 
-        // 更新状态
-        if (devices.length > 0) {
-          updateStatus(`扫描完成，共发现 ${devices.length} 个设备`, false);
+        if (scanDeadlineTimer) {
+          clearTimeout(scanDeadlineTimer);
+          scanDeadlineTimer = null;
+        }
+
+        if (devicesByIp.size > 0) {
+          updateStatus(`扫描完成，共发现 ${devicesByIp.size} 台设备`, false);
         } else {
+          resetDeviceList();
           updateStatus("扫描完成，未发现设备", false);
         }
 
@@ -1142,16 +815,35 @@
           clearTimeout(receiveLoopTimeout);
           receiveLoopTimeout = null;
         }
+
+        // 停止所有 NSD 发现
+        if (nsdManager) {
+          try {
+            Object.keys(discoveryListeners).forEach((type) => {
+              if (discoveryListeners[type]) {
+                nsdManager.stopServiceDiscovery(discoveryListeners[type]);
+              }
+            });
+          } catch (e) {
+            console.error("停止发现失败: " + (e.message || e));
+          }
+          discoveryListeners = {};
+        }
+        resolvedKeys.clear();
       }
 
-      // 停止设备发现
+      // 停止设备发现（用户主动停止）
       function stopDiscovery() {
+        if (!isSearching) return;
         isSearching = false;
 
-        // 更新状态
+        if (scanDeadlineTimer) {
+          clearTimeout(scanDeadlineTimer);
+          scanDeadlineTimer = null;
+        }
+        if (devicesByIp.size === 0) resetDeviceList();
         updateStatus("扫描已停止", false);
 
-        // 清理DLNA资源
         if (dlnaSocket) {
           try {
             plus.android.invoke(dlnaSocket, "close");
@@ -1171,10 +863,8 @@
           receiveLoopTimeout = null;
         }
 
-        // 清理AirPlay资源
         if (nsdManager) {
           try {
-            // 停止所有服务类型的发现
             Object.keys(discoveryListeners).forEach((type) => {
               if (discoveryListeners[type]) {
                 nsdManager.stopServiceDiscovery(discoveryListeners[type]);
@@ -1185,17 +875,11 @@
           }
           discoveryListeners = {};
         }
+        resolvedKeys.clear();
       }
 
       // 初始化
       function init() {
-        // 设置模式切换事件
-        modeTabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            setScanMode(tab.dataset.mode);
-          });
-        });
-
         // 在plus ready后请求权限
         document.addEventListener("plusready", function () {
           plus.android.requestPermissions(
@@ -1210,7 +894,7 @@
             },
             function (e) {
               console.error("权限被拒绝: ", e);
-              updateStatus("错误：权限被拒绝，无法扫描设备", false);
+              updateStatus("错误：权限被拒绝，无法扫描设备", false, "error");
             }
           );
         });
@@ -1218,13 +902,16 @@
         // 事件绑定
         scanBtn.addEventListener("click", startDiscovery);
         stopBtn.addEventListener("click", stopDiscovery);
-        document.getElementById('backHomeBtn').addEventListener('click', (e) => {
-            if (!confirm(`确定要返回首页吗？`)) return;
-            if (isSearching) {
-                stopDiscovery();
-            }
-			location.pathname = '';
+        document.getElementById("backHomeBtn").addEventListener("click", () => {
+          if (!confirm(`确定要返回首页吗？`)) return;
+          if (isSearching) {
+            stopDiscovery();
+          }
+          location.pathname = "";
         });
+
+        // 初始占位卡
+        devicesList.appendChild(buildPlaceholderCard());
       }
 
       function initNetwork() {
@@ -1256,25 +943,10 @@
           StrictMode.setThreadPolicy(policy);
 
           updateStatus("就绪 - 点击开始扫描按钮", false);
-
-          const deviceCard = document.createElement("div");
-          deviceCard.className = "device-card";
-          deviceCard.innerHTML = `
-                    <div class="device-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <div class="device-info">
-                        <div class="device-name">等待扫描结果</div>
-                        <div class="device-ip">点击"开始扫描"按钮发现网络设备</div>
-                        <div class="device-type">状态: 就绪</div>
-                    </div>
-                `;
-          devicesList.appendChild(deviceCard);
-
           return true;
         } catch (e) {
           console.error("初始化错误: ", e);
-          updateStatus("初始化错误: " + e.message, false);
+          updateStatus("初始化错误: " + e.message, false, "error");
         }
       }
 

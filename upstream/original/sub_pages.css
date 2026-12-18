@@ -1,0 +1,1039 @@
+/* ============================================================
+ * sub_pages.css — 配网 / 设备扫描 / ADB控制台 三个子页共享组件。
+ * 设计令牌全部来自 new_r1_control.css（:root 变量、.control_section.mask
+ * 玻璃面板、.btn 玻璃按钮、.control_status/.control_hint 等），
+ * 保证三个子页与控制主页 UI 效果完全一致。
+ * 链接顺序：new_r1_control.css → 本文件。
+ * ============================================================ */
+
+/* ---- 页面骨架：与主页同款海蓝青绿靛紫渐变背景 ---- */
+body {
+  background: var(--background);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 10px 0 0;
+  overflow-x: hidden;
+}
+
+.control_page { padding: 0 12px 10px; }
+
+/* ---- 面板：沿用主页 control_section.mask 的玻璃卡片 ---- */
+.control_page > .control_section {
+  background: var(--control-glass) !important;
+  -webkit-backdrop-filter: blur(var(--control-glass-blur));
+  backdrop-filter: blur(var(--control-glass-blur));
+  border: 1px solid var(--control-card-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--control-glass-shadow);
+}
+
+.control_section {
+  background: var(--control-glass) !important;
+  -webkit-backdrop-filter: blur(var(--control-glass-blur));
+  backdrop-filter: blur(var(--control-glass-blur));
+  border: 1px solid var(--control-card-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--control-glass-shadow);
+}
+
+/* 页头：玻璃面板 + 主页同款标题 */
+.page_header {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page_header .page_title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--white);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.page_header .page_title i {
+  margin-right: 8px;
+  color: var(--primary-blue);
+}
+
+.page_header .control_hint {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+/* 面板标题行：主页 control_section_title 同款，图标带主色 */
+.control_section_title i,
+.control_page_heading i {
+  margin-right: 8px;
+  color: var(--primary-blue);
+}
+
+.control_section_title,
+.control_page_heading { text-align: left; }
+
+/* ---- 按钮：上传页同款描边玻璃，彩色按钮为实色填充 ----
+ * 悬停/按压行为与上传页一致，统一白 28% / 38% 填充。
+ */
+.control_page .btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: none;
+  font-weight: 600;
+  /* 按钮都落在带毛玻璃的卡片里，再带一层模糊会把卡片二次压暗而发灰 */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.btn.btn-primary,
+.btn.btn-scan,
+.btn.btn-info {
+  background: #0088ff;
+  border-color: #0088ff;
+}
+
+.btn.btn-danger,
+.btn.btn-stop {
+  background: rgba(230, 80, 80, 0.9);
+  border-color: rgba(230, 80, 80, 0.9);
+}
+
+.btn.btn-warning,
+.btn.btn-refresh {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.btn.btn-success {
+  background: #00a85b;
+  border-color: #00a85b;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
+  background: rgba(255, 255, 255, 0.38);
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+/* ---- 状态点（吸顶状态条用） ---- */
+.status-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  vertical-align: -1px;
+  flex: 0 0 auto;
+}
+
+.status-dot.idle { background: rgba(255, 255, 255, 0.5); }
+
+.status-dot.scanning,
+.status-dot.connected,
+.status-dot.success {
+  background: #00e676;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+  animation: fadeIn 0.6s linear infinite alternate;
+}
+
+.status-dot.error,
+.status-dot.disconnected {
+  background: var(--danger-red);
+  box-shadow: 0 0 10px rgba(229, 62, 62, 0.4);
+}
+
+/* ADB控制台状态点：类名由 adb-console.js 全权管理
+ * （status-connected / status-disconnected / connecting 内联橙色） */
+.status-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  flex: 0 0 auto;
+}
+
+.status-indicator.status-connected {
+  background: #00e676;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+.status-indicator.status-disconnected {
+  background: var(--danger-red);
+  box-shadow: 0 0 10px rgba(229, 62, 62, 0.4);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+}
+
+/* ---- 表单域：上传页 wifiInput 同款（透明底+白描边） ---- */
+.form-group { margin: 12px 0; }
+
+.form-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.form-input,
+.form-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 8px 11px;
+  font-size: 15px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  box-sizing: border-box;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--white);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+}
+
+textarea.form-input {
+  height: auto;
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* ---- 页面切换栏：与卡片同款的深色玻璃条 ----
+ * 整条沿用卡片同款深色半透明底、毛玻璃、细白边和投影，页签自身透明，
+ * 激活态主蓝填充，悬停/按压沿用全站白 28% / 38%。
+ * 配网(手动输入/选择WiFi)与 ADB 四页签、连接方式页签共用。
+ * 结构契约：.tab 纯文本节点 + data-tab，由各页 JS 绑定切换。 */
+.tab-container {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+  user-select: none;
+  padding: 5px;
+  box-sizing: border-box;
+  background: var(--control-glass);
+  -webkit-backdrop-filter: blur(var(--control-glass-blur));
+  backdrop-filter: blur(var(--control-glass-blur));
+  border: 1px solid var(--control-card-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--control-glass-shadow);
+}
+
+.tab {
+  flex: 1 1 auto;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 卡片内嵌套的页签条（ADB 的连接方式、配网页的手动输入/选择WiFi）：卡片本身已是深色玻璃，
+   再叠一层会比卡片还暗，改用与状态条同款的浅色底，不加毛玻璃和投影 */
+.control_section .tab-container {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 连接方式（USB 被隐藏后仅剩一个页签）：按内容收缩，避免整行大色块 */
+#connectionTabContainer .tab {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+.tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
+  background: rgba(255, 255, 255, 0.38);
+  transform: scale(0.98);
+}
+
+.tab.active {
+  background: #0088ff;
+  border-color: #0088ff;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* ---- 页脚 ---- */
+.page_footer {
+  text-align: center;
+  margin-top: 24px;
+  padding: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* ============================================================
+ * 设备扫描页组件
+ * ============================================================ */
+/* ---- 内层卡片：上传/软件更新页同款轻描边行卡 ---- */
+.devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.device-card {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  animation: fadeIn 0.6s linear;
+  min-width: 0;
+}
+
+.device-card.new { animation: deviceHighlight 1s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .device-card:hover { background: rgba(255, 255, 255, 0.20); }
+}
+
+.device-card.active {
+  background: #0088ff;
+  border-color: #0088ff;
+}
+
+.device-icon {
+  font-size: 1.4rem;
+  min-width: 46px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 136, 255, 0.25);
+  border: 1px solid rgba(0, 136, 255, 0.45);
+  border-radius: 10px;
+  margin-right: 12px;
+  margin-top: 2px;
+  color: var(--white);
+  flex: 0 0 auto;
+}
+
+.device-info { flex: 1; overflow: hidden; min-width: 0; }
+
+.device-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--white);
+}
+
+.device-ip {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  word-break: break-all;
+}
+
+.device-type,
+.device-protocol {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  margin: 6px 6px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.device-type { background: rgba(0, 230, 118, 0.28); }
+.device-protocol { background: rgba(251, 191, 36, 0.32); }
+
+.device-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: none;
+  word-break: break-word;
+}
+
+.device-details p {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+.device-details strong {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+@keyframes deviceHighlight {
+  0% { background: rgba(0, 136, 255, 0.35); border-color: #0088ff; }
+  100% { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.22); }
+}
+
+/* ============================================================
+ * 配网页组件
+ * ============================================================ */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step:hover { background: rgba(255, 255, 255, 0.20); }
+}
+
+.step-number {
+  min-width: 28px;
+  height: 28px;
+  background: #0088ff;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--white);
+  flex: 0 0 auto;
+}
+
+.step-content { flex: 1; min-width: 0; }
+
+.step-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--white);
+}
+
+.step-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 检查消息区：与 ADB 控制台输出区同款的深色半透明屏，白字和状态图标更清晰 */
+.check-area {
+  min-height: 110px;
+  max-height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.45);
+  margin: 14px 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.check-message {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.6s linear;
+}
+
+.check-message:last-child { border-bottom: none; }
+
+.check-message span {
+  word-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.check-message i { font-size: 1rem; flex: 0 0 auto; }
+
+.check-success i { color: #5be49b; }
+.check-warning i { color: #ffd54f; }
+.check-error i { color: #ff8a80; }
+
+/* WiFi 列表：行卡平铺（去外壳），上传页 manager-row 同款 */
+.wifi-list-container {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 8px 0 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wifi-item {
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  animation: fadeIn 0.6s linear;
+}
+
+.wifi-item:last-child { margin-bottom: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .wifi-item[data-ssid]:not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+.wifi-item[data-ssid]:not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
+
+.wifi-item.selected {
+  background: #0088ff;
+  border-color: #0088ff;
+}
+
+.wifi-icon {
+  margin-right: 14px;
+  font-size: 1.3rem;
+  color: var(--primary-blue);
+  flex: 0 0 auto;
+}
+
+.wifi-info { flex: 1; min-width: 0; }
+
+.wifi-name {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.wifi-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.wifi-strength { display: flex; align-items: center; }
+
+.strength-bar { display: flex; gap: 2px; margin-left: 5px; align-items: flex-end; }
+
+.bar {
+  width: 3px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.bar.active { background: #00e676; }
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 22px;
+}
+
+.loading i {
+  font-size: 1.8rem;
+  color: var(--primary-blue);
+  animation: subSpin 1.2s linear infinite;
+}
+
+@keyframes subSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+ * ADB 控制台页组件
+ * ============================================================ */
+/* 控制台输出区：深色玻璃卡片内的深色半透明屏，文字用亮色保证可读 */
+.console-container {
+  height: 250px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.45);
+  margin-bottom: 14px;
+  overflow-y: auto;
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 21px;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+  word-break: break-all;
+  /* 控制台只挂载可见区域附近的块，滚动位置由脚本按块的位置恢复，不用浏览器自带的滚动锚定 */
+  overflow-anchor: none;
+}
+
+.console-line { animation: fadeIn 0.6s linear; }
+
+/* 输出配色：深色底用亮色调保证可读性 */
+.command-output,
+.command-line {
+  color: #7cc4ff;
+  font-weight: bold;
+}
+
+.console-line .output-output,
+.output-output {
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.success-output { color: #5be49b; }
+.error-output { color: #ff8a80; }
+.info-output { color: #cfe8ff; }
+.warn-output { color: #ffd54f; }
+
+.timestamp {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  margin-right: 8px;
+  display: inline-block;
+  width: 62px;
+}
+
+.console-line #message { color: inherit; }
+/* 输出行各占一行；首行是否与时间戳同行由 printConsole 写的行内样式决定。
+   不要在这里把所有行设成行内块，多行结果会连成一排。 */
+
+/* 设备信息行 */
+.device-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+}
+
+.device-info-row:last-child { border-bottom: none; }
+
+.device-info-label {
+  color: rgba(255, 255, 255, 0.64);
+  flex: 0 0 auto;
+}
+
+.device-info-value {
+  font-weight: 500;
+  text-align: right;
+  max-width: 72%;
+  word-break: break-word;
+  color: var(--white);
+}
+
+/* 文件浏览器 / 应用列表共用滚动容器：行卡平铺 */
+.file-browser {
+  height: 280px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.file-item {
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  user-select: none;
+  min-width: 0;
+}
+
+.file-item:last-child { margin-bottom: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .file-item:not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+.file-item:not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
+
+.file-item.selected {
+  background: #0088ff;
+  border-color: #0088ff;
+}
+
+.file-icon {
+  margin-right: 12px;
+  font-size: 1.1rem;
+  width: 22px;
+  text-align: center;
+  color: var(--primary-blue);
+  flex: 0 0 auto;
+}
+
+.file-name {
+  flex: 1;
+  word-break: break-all;
+  min-width: 0;
+  color: var(--white);
+}
+
+.file-size {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.64);
+  margin-left: 10px;
+  min-width: 70px;
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+.app-item {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.app-item:last-child { margin-bottom: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .app-item:not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+.app-item:not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
+
+.app-item.selected {
+  background: #0088ff;
+  border-color: #0088ff;
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: rgba(0, 136, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-size: 1rem;
+  color: var(--white);
+  flex: 0 0 auto;
+}
+
+.app-icon[status="disabled"] { background: rgba(230, 80, 80, 0.9); }
+.app-icon[status="hide"] { background: rgba(128, 128, 128, 0.8); }
+
+.app-info { flex: 1; overflow: hidden; min-width: 0; }
+
+.app-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--white);
+}
+
+.app-package {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.64);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-path { display: none; }
+
+/* 进度条：上传页同款（白色填充） */
+.progress-container {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  margin: 14px 0 6px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--white);
+  transition: width 0.3s;
+  border-radius: 5px;
+}
+
+.progress-bar.indeterminate {
+  width: 100%;
+  animation: subIndeterminate 2s infinite linear;
+  transform-origin: left;
+}
+
+@keyframes subIndeterminate {
+  0% { transform: translateX(0); width: 0%; }
+  50% { transform: translateX(0); width: 50%; }
+  100% { transform: translateX(200%); width: 50%; }
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 13px;
+  margin: 6px 0 4px;
+  display: none;
+  color: rgba(255, 255, 255, 0.85);
+  word-break: break-word;
+}
+
+/* 连接状态条 */
+.connection-status {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* 设备选择下拉：上传页输入框同款 */
+.device-list {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 44px;
+  padding: 8px 11px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: var(--white);
+  font-size: 15px;
+  margin: 10px 0;
+  outline: none;
+}
+
+.device-list:focus {
+  border-color: var(--white);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+}
+
+/* ---- 弹窗：上传/软件更新页 modal 同款（玻璃 dialog + 主蓝标题栏） ---- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* 弹窗上下居中：内容比可视区高时在弹窗内部滚动，上下仍各留 12px。
+   显隐由 adb-console.js 写内联 display 控制，所以不用 flex 居中。 */
+.modal-content {
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 16px;
+  width: 92%;
+  max-width: 420px;
+  max-height: calc(100% - 24px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+  animation: modalContentIn 0.18s ease-out;
+}
+
+@keyframes modalContentIn {
+  from { transform: translateY(-50%) scale(0.96); }
+  to { transform: translateY(-50%) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  background: #0088ff;
+  border-bottom: none;
+  user-select: none;
+}
+
+.modal-header h3 {
+  color: var(--white);
+  text-shadow: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.close {
+  color: var(--white);
+  font-size: 20px;
+  font-weight: normal;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+  padding: 4px 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover { transform: rotate(90deg); }
+}
+
+.close:active { transform: rotate(90deg) scale(0.96); }
+
+.modal-body {
+  padding: 15px 20px;
+  text-align: left;
+}
+
+.modal-body p {
+  word-break: break-word;
+  width: 100%;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-body .btn-group { margin: 0; }
+
+.modal-body .btn {
+  flex: 1 1 110px;
+  min-height: 38px;
+  padding: 9px 0;
+  margin: 0;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.modal-body .btn.btn-danger { background: rgba(230, 80, 80, 0.9); }
+.modal-body .btn.btn-primary { background: #0088ff; }
+
+/* ---- 按钮组 ---- */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+  user-select: none;
+}
+
+.btn-group .btn { flex: 1 0 auto; }
+
+/* ---- 滚动条：主页同款细灰（鼠标环境） ---- */
+@media (pointer: fine) {
+  .devices-list::-webkit-scrollbar,
+  .check-area::-webkit-scrollbar,
+  .wifi-list-container::-webkit-scrollbar,
+  .console-container::-webkit-scrollbar,
+  .file-browser::-webkit-scrollbar { width: 6px; }
+
+  .devices-list::-webkit-scrollbar-track,
+  .check-area::-webkit-scrollbar-track,
+  .wifi-list-container::-webkit-scrollbar-track,
+  .console-container::-webkit-scrollbar-track,
+  .file-browser::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.08); border-radius: 6px; }
+
+  .devices-list::-webkit-scrollbar-thumb,
+  .check-area::-webkit-scrollbar-thumb,
+  .wifi-list-container::-webkit-scrollbar-thumb,
+  .console-container::-webkit-scrollbar-thumb,
+  .file-browser::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.35); border-radius: 6px; }
+}
+
+/* ---- 小屏适配 ---- */
+@media (max-width: 600px) {
+  .control_page { padding: 0 8px 10px; }
+
+  .btn-group { flex-direction: column; }
+
+  .btn-group .btn { width: 100%; }
+
+  .device-icon { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
+
+  .device-name { font-size: 1rem; white-space: normal; }
+}

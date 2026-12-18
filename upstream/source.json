@@ -1,37 +1,43 @@
 {
   "schema_version": 1,
   "origin": "https://r1.wxfsq.com/",
-  "snapshot_date": "2026-11-10",
-  "web_version": 2863,
+  "snapshot_date": "2026-12-18",
+  "web_version": 2872,
   "files": [
+    {
+      "path": "LICENSE.jmuxer.txt",
+      "source_url": "https://registry.npmjs.org/jmuxer/-/jmuxer-2.0.5.tgz#package/LICENSE",
+      "sha256": "5b1eb9ebc7d01ba57c1acdd83171bceea7b4929de5de06eb1be44eb6bc5980f0",
+      "kind": "license"
+    },
     {
       "path": "adb/adb-console.min.js",
       "source_url": "https://r1.wxfsq.com/adb/adb-console.min.js",
-      "sha256": "f5592dbc9780a4f37b02ffc8bd61ec7504249d39a345a98fc3cda9a189d9bedb",
+      "sha256": "9ec3da3fb4e65a0dc7b7af4e5af165f442d2ab4ff7e6a6c419a0171beca732c2",
       "kind": "author"
     },
     {
       "path": "adb/index.html",
       "source_url": "https://r1.wxfsq.com/adb/",
-      "sha256": "d0931823b8a3972fc9b8fbd253d03688975843f1d5648704057ec5ae459dcf53",
+      "sha256": "ef2bd8f99c75ff525aeb4dd9e6763d3d06c7c11b0605ae595988034f6efff7e1",
       "kind": "author"
     },
     {
       "path": "config_wifi/index.html",
       "source_url": "https://r1.wxfsq.com/config_wifi/index.html",
-      "sha256": "1d085a3e773186009a0f2f7bfea034378f29502ca73f80223fbdae5881cb9364",
+      "sha256": "34e5114b0f30efd90764ed943eb39a096ca70bb1c2473e08417b8a8d120a688c",
       "kind": "author"
     },
     {
       "path": "config_wifi/main.js",
       "source_url": "https://r1.wxfsq.com/config_wifi/main.js",
-      "sha256": "5d07f20fb8d79452e563992eca23ea058ee42acd2f4c848657610f54e42f673e",
+      "sha256": "52bd972f4169d798261fc8ca989e83053d578dcefac05d3ad5501f87c4918efc",
       "kind": "author"
     },
     {
       "path": "device_scan.html",
       "source_url": "https://r1.wxfsq.com/device_scan.html",
-      "sha256": "754a489c3945110645d24cd4328ecc48b7297715020f393ea4852dfe5fbcf8ec",
+      "sha256": "0634de7377a0073f55626486dd6c8e550521025e4ae91037bb64b63f9c85374c",
       "kind": "author"
     },
     {
@@ -53,6 +59,12 @@
       "kind": "author"
     },
     {
+      "path": "jmuxer.min.js",
+      "source_url": "https://r1.wxfsq.com/jmuxer.min.js",
+      "sha256": "6c7d1bd5f27871b685420261484cc927b92d81945be8ce7fa84f8e6a0ebb16d5",
+      "kind": "author"
+    },
+    {
       "path": "jquery-3.6.0.min.js",
       "source_url": "https://r1.wxfsq.com/jquery-3.6.0.min.js",
       "sha256": "ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e",
@@ -67,7 +79,7 @@
     {
       "path": "js/r1_control.min.js",
       "source_url": "https://r1.wxfsq.com/js/r1_control.min.js",
-      "sha256": "5c780f047a2149931abb638cd6a1b7c7003d4bc9a95e99cd4d1c1ee02f94d9ba",
+      "sha256": "65550b90cf481ed94ef024d259e22127fdd536deb21c469e9adc02cbb132dfc8",
       "kind": "author"
     },
     {
@@ -91,7 +103,7 @@
     {
       "path": "new_r1_control.css",
       "source_url": "https://r1.wxfsq.com/new_r1_control.css",
-      "sha256": "186de67469d48c82ff22aecda1f204770facca01644218928edbaae60d551075",
+      "sha256": "fb6f44d993968ffc54b377e7b705a47dd7f521e06adfd290e036144b208c41d2",
       "kind": "author"
     },
     {
@@ -103,7 +115,7 @@
     {
       "path": "newui/css/app.css",
       "source_url": "https://r1.wxfsq.com/newui/css/app.css",
-      "sha256": "9dd79c3bc84735578cbacad463ef08d4d8f21b3f98f4a2afa4d6e18cb74d5a3d",
+      "sha256": "7ac46ba244e651f1e08084fbe062919dd7ca18ed78d104ac93e5c8096f267dc1",
       "kind": "author"
     },
     {
@@ -198,14 +210,20 @@
     },
     {
       "path": "pic/nopic.jpg",
-      "source_url": "git:68f293ad3b3e714e1ab1a4a96caac656918e762a:pic/nopic.jpg",
+      "source_url": "https://r1.wxfsq.com/pic/nopic.jpg",
       "sha256": "46e93055fe2e7d6ada84b3a5a1c7348ece87251a67037583c24bfc91981b8c0d",
-      "kind": "fallback"
+      "kind": "author"
     },
     {
       "path": "refresh.js",
       "source_url": "https://r1.wxfsq.com/refresh.js",
-      "sha256": "ad45e7a2c6de38ddb46f19de6a01a14602c8a6ea2168849af829e0fef4d38cc3",
+      "sha256": "c93a6473063588b131f65b9067b161b07808ea76af19fb7e325b23bd90c04701",
+      "kind": "author"
+    },
+    {
+      "path": "sub_pages.css",
+      "source_url": "https://r1.wxfsq.com/sub_pages.css",
+      "sha256": "0d84a0be245e1142caa2181fc3388053427ca5c444389326992db604f5fd99c9",
       "kind": "author"
     },
     {

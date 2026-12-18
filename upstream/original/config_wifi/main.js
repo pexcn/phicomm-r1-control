@@ -1,4 +1,4 @@
-document.body.style = 'background-color:#A9D0F5;';
+document.body.style = 'background:linear-gradient(145deg,#4c7ec3,#9ac4e8,#4a8ec7);background-repeat:no-repeat;background-position:center center;background-attachment:fixed;background-size:cover;';
 var link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = 'http://' + control_host + '/new_r1_control.css';
@@ -153,32 +153,23 @@ function load() {
 		} else {
 			window.xhttp = new XMLHttpRequest();
 		}
+		var handoffSubmitted = false;
 		xhttp.open("post", "http://192.168.43.1:8989/api/configwifi");
 		xhttp.onreadystatechange = () => {
 			if (window.timer != -1 && xhttp.readyState == 4) {
 				clearTimeout(window.timer);
 				window.timer = -1;
 				const ret = xhttp.responseText || "";
-				config_wifi_btn.value = '已发送配网信息，请自行检查是否配网成功！';
-				alert(config_wifi_btn.value + "\n" + ret);
-				setTimeout(function () {
-					config_wifi_btn.disabled = false;
-					config_wifi_btn.value = '开始配网';
-				}, 1000);
+				config_wifi_btn.value = handoffSubmitted ? '已提交，请连接新WiFi查看结果' : '已发送配网信息，请自行检查是否配网成功！';
+				if (ret) tips.innerHTML += '<br><text>' + ret + '</text>';
+				tips.innerHTML += '<br><text>配网请求已提交；热点关闭后请连接新WiFi查看结果。</text>';
 			}
 		};
-		window.timer = setTimeout(function () {
-			window.timer = -1;
-			xhttp.onreadystatechange = () => {};
-			config_wifi_btn.value = '配网超时，请检查是否已连接R1热点且已关闭手机数据连接！';
-			alert(config_wifi_btn.value);
-			setTimeout(function () {
-				config_wifi_btn.disabled = false;
-				config_wifi_btn.value = '开始配网';
-			}, 1000);
-			location.reload();
-		}, 3000);
 		xhttp.send(JSON.stringify(data));
+		handoffSubmitted = true;
+		window.timer = -1;
+		config_wifi_btn.value = '已提交，请连接新WiFi查看结果';
+		tips.innerHTML += '<br><text>配网请求已提交，热点关闭后不会继续等待当前连接。</text>';
 		//$.ajax({type:'POST',url:'http://192.168.43.1:8989/api/configwifi',dataType:'json',data:JSON.stringify(data),success:success,error:error});
 	};
 	window.config_wifi_btn = btn;

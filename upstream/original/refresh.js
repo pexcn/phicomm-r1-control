@@ -1,13 +1,13 @@
 if (!window.control_host) {
 	window.control_host = 'r1.wxfsq.com';
 }
-const web_ver = 2863;
+const web_ver = 2872;
 const downurl = 'https://xfdown.lanzouq.com/';
 const new_app_ver = 128;
-const new_echo_ver = 1887;
+const new_echo_ver = 1888;
 const new_unisound_ver = 1856;
 const app_downid = 'iLWWO3349cah';
-const echo_downid = "iebgs4f8tcxc";
+const echo_downid = "iTmcd4hsa3jc";
 const unisound_downid = 'iUCPE34zde2h';
 
 

@@ -10,13 +10,21 @@
   --warning-yellow-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
   --white-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
   --bg-overlay: rgba(0, 0, 0, 0.5);
-  --bg-hover: rgba(0, 0, 0, 0.6);
-  --bg-active: rgba(0, 0, 0, 0.7);
+  --bg-hover: rgba(255, 255, 255, 0.28);
+  --bg-active: rgba(255, 255, 255, 0.38);
   --text-light: rgba(255, 255, 255, 0.9);
   --border-radius: 15px;
   --transition: 0.2s;
+  /* 恢复今天之前的默认背景；子页面卡片仍使用当前暗色玻璃变量。 */
   --background: linear-gradient(145deg, #4c7ec3, #9ac4e8, #4a8ec7);
   --mask-color: 0,0,0;
+
+  --control-glass: rgba(0, 0, 0, 0.20);
+  --control-glass-blur: 24px;
+  --control-glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  --control-field-border: rgba(255, 255, 255, 0.6);
+  --control-text: rgba(255, 255, 255, 0.88);
+  --control-card-border: rgba(255, 255, 255, 0.35);
 }
 
 .primary-orange { color: var(--primary-orange); }
@@ -38,7 +46,7 @@
 
 .mask {
   backdrop-filter: blur(4px);
-  background-color: rgba(var(--mask-color), 0.3);
+  background-color: rgba(var(--mask-color), 0.15);
 }
 .mask .btn { background: rgba(var(--mask-color), 0.0); }
 .mask .music_list_div { background: rgba(var(--mask-color), 0.1); }
@@ -81,8 +89,6 @@
 .lrc_shrink[current=true] { animation: none; }
 .lrc_shrink[current=false] { animation: none; }
 
-/* 歌词占位（暂无播放/♪ MiPlay ♪）：与 h3 当前句同级大小 + 白色高亮，
-   未加 .current_lrc 时 inner 是 scale(0.75) 显得小（真机反馈）。 */
 .lrc_placeholder h3.lrc {
   color: var(--white);
   text-shadow:
@@ -114,6 +120,11 @@ marquee {
 h3 { text-align: center; color: var(--white); text-shadow: var(--white-shadow); }
 a { color: var(--white); text-shadow: var(--white-shadow); }
 text { color: var(--white); text-shadow: var(--white-shadow); }
+input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.72); opacity: 1; }
+input::-webkit-input-placeholder, textarea::-webkit-input-placeholder { color: rgba(255, 255, 255, 0.72); opacity: 1; }
+input::-moz-placeholder, textarea::-moz-placeholder { color: rgba(255, 255, 255, 0.72); opacity: 1; }
+input:-ms-input-placeholder, textarea:-ms-input-placeholder { color: rgba(255, 255, 255, 0.72); }
+input::-ms-input-placeholder, textarea::-ms-input-placeholder { color: rgba(255, 255, 255, 0.72); }
 text[id=list_title] { color: var(--white); text-shadow: var(--white-shadow); font-size: 15px; }
 text[id=list_ico] { color: var(--white); text-shadow: var(--white-shadow); font-size: 15px; }
 
@@ -158,7 +169,7 @@ input[type=checkbox] { vertical-align: middle; margin-top: 0; accent-color: var(
   border-radius: var(--border-radius);
   transition: border-color var(--transition), box-shadow var(--transition), transform 0.1s;
 }
-#input:focus { border-color: var(--white); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); transform: scale(1.01); }
+#input:focus { border-color: var(--white); transform: scale(1.01); }
 
 .input {
   margin: 10px auto;
@@ -173,7 +184,7 @@ input[type=checkbox] { vertical-align: middle; margin-top: 0; accent-color: var(
   border-radius: var(--border-radius);
   transition: border-color var(--transition), box-shadow var(--transition), transform 0.1s;
 }
-.input:focus { border-color: var(--white); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); transform: scale(1.01); }
+.input:focus { border-color: var(--white); transform: scale(1.01); }
 
 #text {
   display: block;
@@ -189,7 +200,7 @@ input[type=checkbox] { vertical-align: middle; margin-top: 0; accent-color: var(
   border-radius: var(--border-radius);
   transition: border-color var(--transition), box-shadow var(--transition), transform 0.1s;
 }
-#text:focus { border-color: var(--white); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); transform: scale(1.01); }
+#text:focus { border-color: var(--white); transform: scale(1.01); }
 
 select {
   min-width: 30px;
@@ -202,9 +213,9 @@ select {
   font-size: 14px;
   margin: 15px 5px;
   border: 1px solid var(--white);
+  outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-select:focus { border-color: var(--white); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }
 select option { background: white; color: #333; }
 
 .div_list { border-radius: var(--border-radius); }
@@ -224,9 +235,9 @@ select option { background: white; color: #333; }
   transition: background-color var(--transition), transform 0.1s, box-shadow var(--transition);
   cursor: pointer;
 }
-.more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background-color: var(--bg-active); }
+.more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
 @media(hover: hover) and (pointer: fine) {
-  .more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background-color: var(--bg-hover); border-color: var(--primary-blue); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); transform: translateY(-2px); }
+  .more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); border-color: var(--primary-blue); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); transform: translateY(-2px); }
 }
 
 .span {
@@ -243,16 +254,13 @@ select option { background: white; color: #333; }
   transition: background-color var(--transition), transform 0.1s, box-shadow var(--transition);
   cursor: pointer;
 }
-/* .span[playing=true] 原选中加深背景已去掉：正在播放行由橙色均衡器图标标记 */
-/* ★ 播放列表行覆盖（2026-11-07）：去圆角/点击加深/hover 位移，行内边距，
-   左对齐，tap-highlight 透明（否则移动端点按仍有加深块） */
-/* ★ 通用弹窗按钮悬停/点击效果（inline 底色之上） */
+
 .app_btn { transition: background-color 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent; outline: none; text-shadow: none; box-shadow: none; }
 @media(hover: hover) and (pointer: fine) {
-  .app_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):hover { background-color: rgba(255, 255, 255, 0.28) !important; box-shadow: none; }
+  .app_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):hover { background: rgba(255, 255, 255, 0.28) !important; box-shadow: none; }
 }
-.app_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):active { background-color: rgba(255, 255, 255, 0.38) !important; transform: scale(0.96); box-shadow: none; }
-/* 弹窗/列表关闭图标不绘制矩形背景；全屏关闭使用同组按钮样式。 */
+.app_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):active { background: rgba(255, 255, 255, 0.38) !important; transform: scale(0.96); box-shadow: none; }
+
 .app_dialog_close,
 #list_close_btn {
   background: transparent !important; box-shadow: none !important; filter: none !important;
@@ -262,11 +270,16 @@ select option { background: white; color: #333; }
   .app_dialog_close_icon:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { transform: rotate(90deg) !important; }
 }
 .app_dialog_close_icon:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { transform: rotate(90deg) scale(0.96) !important; }
-/* 这些菜单只创建可见选项；末项不绘制额外底线，面板外框不变。 */
+
+.app_dialog_close:focus,
+.app_dialog_close_icon:focus,
+#lrc_fullscreen_btns button:focus { outline: none !important; -webkit-tap-highlight-color: transparent !important; }
+#lrc_fullscreen_btns button { -webkit-tap-highlight-color: transparent !important; }
+
 .app_menu_items > .app_btn:last-child,
 .dark_opts > tr.span1:last-child,
 .song_list_panel > .click:last-child { border-bottom: 0 !important; }
-/* 弹窗保留圆角/透明底，不绘制分段外框；内部选项分隔线不受影响。 */
+
 .app_dialog_panel,
 .app_playlist_panel,
 #list_container { border: 0 !important; }
@@ -281,20 +294,74 @@ select option { background: white; color: #333; }
 .app_dialog_panel > :last-child { border-bottom: 0 !important; }
 .app_btn:disabled { cursor: not-allowed; opacity: 0.55; }
 .app_btn:focus-visible { outline: 2px solid rgba(255,255,255,0.65); outline-offset: 2px; }
-/* 兼容旧构建或动态 onclick 选项，不给整行歌词/拖动容器加点击效果。 */
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  flex: 0 0 20px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+input[type="checkbox"]:checked {
+  background: #0088ff;
+  border-color: #0088ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='m5 10 3 3 7-7'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+input[type="checkbox"]:indeterminate {
+  background: #0088ff;
+  border-color: #0088ff;
+  background-image: linear-gradient(white, white);
+  background-size: 10px 2px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+input[type="checkbox"]:focus {
+  outline: 2px solid rgba(170, 215, 255, 0.95);
+  outline-offset: 3px;
+}
+input[type="checkbox"]:focus:not(:focus-visible) {
+  outline: none;
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 覆盖动态按钮的内联底色；关闭图标沿用管理页的透明旋转反馈。 */
 @media(hover: hover) and (pointer: fine) {
-  button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.drag_handle):hover,
+  button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.drag_handle):not(.app_dialog_close):not(.close):hover,
   input[type="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
   input[type="submit"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
-  [role="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
-    filter: brightness(1.12);
+  [role="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):not(.close):hover,
+  .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  .more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  .span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  .click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    filter: none;
   }
 }
-button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.drag_handle):active,
+button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.drag_handle):not(.app_dialog_close):not(.close):active,
 input[type="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
 input[type="submit"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
-[role="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
-  filter: brightness(1.2);
+[role="button"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):not(.app_dialog_close):not(.close):active,
+.btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+.more:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+.span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+.click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
+  background: rgba(255, 255, 255, 0.38) !important;
+  filter: none;
 }
 button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:focus-visible,
 [role="button"]:focus-visible, .dark_opts tr.span1:focus-visible, .song_list_panel .click:focus-visible {
@@ -305,7 +372,7 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
   to { background-color: transparent; }
 }
 .search_result_new { animation: searchResultNew 0.8s ease-out; }
-/* 弹窗选项统一白色反馈，清除旧 span1 的蓝色阴影与上移效果。 */
+
 .dark_opts tr.span1 {
   color: #fff; background-color: transparent; text-shadow: none;
   cursor: pointer; transition: background-color 0.15s, transform 0.1s;
@@ -313,18 +380,16 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
 }
 @media(hover: hover) and (pointer: fine) {
   .dark_opts tr.span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
-    color: #fff; background-color: rgba(255, 255, 255, 0.28) !important;
+    color: #fff; background: rgba(255, 255, 255, 0.28) !important;
     box-shadow: none; text-shadow: none; transform: none;
   }
 }
 .dark_opts tr.span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
-  color: #fff; background-color: rgba(255, 255, 255, 0.38) !important;
+  color: #fff; background: rgba(255, 255, 255, 0.38) !important;
   box-shadow: none; text-shadow: none; transform: scale(0.98);
 }
 .dark_opts tr.span1 * { text-shadow: none; }
 
-/* Only the host and positioning wrap stay stationary. Scale the whole glass
-   panel with its rounded clipping intact; never fade/filter its ancestors. */
 @keyframes appContentIn { from { transform: scale(0.96); } to { transform: scale(1); } }
 @keyframes appContentOut { from { transform: scale(1); } to { transform: scale(0.96); } }
 @keyframes appBackdropOut { from { background-color: rgba(0, 0, 0, 0.3); } to { background-color: rgba(0, 0, 0, 0); } }
@@ -343,7 +408,6 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
   .search_result_new { animation: none !important; }
 }
 
-/* 我的歌单与弹窗选项统一白色反馈，不恢复蓝色阴影或圆角。 */
 .song_list_panel .click {
   border-radius: 0; text-shadow: none; box-shadow: none;
   -webkit-tap-highlight-color: transparent;
@@ -351,15 +415,20 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
 }
 @media(hover: hover) and (pointer: fine) {
   .song_list_panel .click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
-    background-color: rgba(255, 255, 255, 0.28) !important;
+    background: rgba(255, 255, 255, 0.28) !important;
     color: #fff !important; transform: none; box-shadow: none;
   }
 }
 .song_list_panel .click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
-  background-color: rgba(255, 255, 255, 0.38) !important;
+  background: rgba(255, 255, 255, 0.38) !important;
   color: #fff !important; transform: scale(0.98); box-shadow: none;
 }
 
+#list_div.app_playlist_panel {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
 #playlist_table { table-layout: fixed; width: 100%; }
 #playlist_table tr.span {
   box-sizing: border-box;
@@ -397,9 +466,9 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
 }
 .span[Connected=true] { background-color: rgba(0, 0, 0, 0.4); }
 @media(hover: hover) and (pointer: fine) {
-  .span:hover { background-color: rgba(0, 0, 0, 0.6); transform: translateX(3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
+  .span:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); transform: translateX(3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
 }
-.span:active { background-color: rgba(0, 0, 0, 0.7); }
+.span:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
 
 .span1 {
   background-color: #ffffff;
@@ -416,9 +485,9 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
 }
 .span1[none=true] { color: #808080; }
 @media(hover: hover) and (pointer: fine) {
-  .span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { color: #ffffff; background-color: rgba(0, 136, 255, 0.7); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0, 136, 255, 0.3); }
+  .span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { color: #ffffff; background: rgba(255, 255, 255, 0.28); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0, 136, 255, 0.3); }
 }
-.span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { color: #ffffff; background-color: var(--primary-blue); }
+.span1:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { color: #ffffff; background: rgba(255, 255, 255, 0.38); }
 
 .click {
   display: flex;
@@ -433,12 +502,13 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
 }
 .click[none=true] { color: #808080; }
 @media(hover: hover) and (pointer: fine) {
-  .click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { color: #ffffff; background-color: rgba(0, 136, 255, 0.7); transform: translateX(3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
+  .click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { color: #ffffff; background: rgba(255, 255, 255, 0.28); transform: translateX(3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
 }
-.click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { color: #ffffff; background-color: var(--primary-blue); }
+.click:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { color: #ffffff; background: rgba(255, 255, 255, 0.38); }
 
 .btn {
-  background: rgba(0, 0, 0, 0.2);
+
+  background: rgba(255, 255, 255, 0.12);
   color: white;
   padding: 13px 26px;
   text-align: center;
@@ -448,8 +518,11 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
   margin: 8px 3px;
   cursor: pointer;
   border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-  box-shadow: 10px 20px 30px rgba(0,0,0,0.1) inset, 0 8px 10px 0 rgba(0, 0, 0, 0.2), -10px -10px 15px rgba(255,255,255,0.2) inset, 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   outline: none;
   -webkit-appearance: none;
   border: none;
@@ -470,66 +543,424 @@ button:focus-visible, input[type="button"]:focus-visible, input[type="submit"]:f
   transform: translate(-50%, -50%);
   transition: width 0.4s, height 0.4s;
 }
-.btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active::after { width: 200px; height: 200px; }
 @media(hover: hover) and (pointer: fine) {
-  .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: linear-gradient(145deg, var(--danger-red), #b33434); color: white; transform: translateY(-3px); box-shadow: 0 16px 24px 0 rgba(0, 0, 0, 0.4), 0 10px 30px 0 rgba(0, 0, 0, 0.25); }
-  .popup2 .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: linear-gradient(145deg, var(--danger-red), #b33434); color: white; transform: translateY(-3px); box-shadow: 0 16px 24px 0 rgba(229, 62, 62, 0.4), 0 10px 30px 0 rgba(0, 0, 0, 0.25); }
+  .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); color: white; }
 }
-.btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: linear-gradient(145deg, var(--primary-orange), #e66a2c); transform: translateY(1px); box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2); }
+.btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); transform: scale(0.98); }
 .btn:disabled { background: rgba(128, 128, 128, 0.8); cursor: not-allowed; backdrop-filter: blur(4px); }
+
+#bottom_page_tabs_dock {
+  position: fixed;
+  z-index: 90;
+  left: 12px;
+  right: 12px;
+  bottom: 36px;
+  bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  max-width: 720px;
+  height: 134px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  pointer-events: none;
+  background: transparent;
+  top: auto;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+#bottom_page_tabs_dock > #bottom_page_controls {
+  position: relative;
+  width: 100%;
+  transform: none;
+  animation: none;
+  transition: none;
+  -webkit-flex: 0 1 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 134px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  pointer-events: none;
+}
+#bottom_page_controls > #bottom_volume_control {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 76px;
+  transform: none;
+  animation: none;
+  transition: none;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 10px 16px;
+  margin: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+#bottom_volume_control > .volume_title {
+  -webkit-flex: 0 0 64px;
+  flex: 0 0 64px;
+  width: 64px;
+  min-width: 64px;
+  display: inline-block;
+  white-space: nowrap;
+  text-align: left;
+}
+#bottom_volume_control > input[type=range] {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin: 0 12px;
+}
+#bottom_volume_control > .volume_value {
+  -webkit-flex: 0 0 64px;
+  flex: 0 0 64px;
+  width: 64px;
+  min-width: 64px;
+  display: inline-block;
+  white-space: nowrap;
+  text-align: right;
+}
+#bottom_page_controls > #bottom_page_tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  transform: none;
+  animation: none;
+  transition: none;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 64px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  gap: 4px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding: 6px;
+}
+#bottom_page_controls > #bottom_volume_control,
+#bottom_page_controls > #bottom_page_tabs {
+  background: var(--control-glass);
+  border-color: var(--control-card-border);
+  -webkit-backdrop-filter: blur(var(--control-glass-blur));
+  backdrop-filter: blur(var(--control-glass-blur));
+  box-shadow: 0 12px 20px -12px rgba(0,0,0,.42);
+}
+/* 页面切换与 MiPlay 声道/编码设置是同一套分段按钮（2026-12-12，用户定稿）：深色细边框轨道，
+   胶囊撑满轨道内高、离轨道边 5px（和 MiPlay 一样贴着轨道），选中项带细白边；文字大小沿用原来
+   的 15px，最小宽度 96px（和声道设置的胶囊留白相同）。轨道外框（64px）、底栏高度和音量条的位置保持原样，不要再改。轨道压在
+   页面内容上，毛玻璃模糊保留。 */
+#bottom_page_controls > #bottom_page_tabs {
+  background: rgba(0, 0, 0, 0.10);
+  box-shadow: none;
+}
+#bottom_page_tabs::-webkit-scrollbar { display: none; }
+
+#bottom_page_controls.bottom_page_tabs_more_left::before,
+#bottom_page_controls.bottom_page_tabs_more_right::after {
+  content: '';
+  position: absolute;
+  bottom: 19px;
+  z-index: 1;
+  width: 23px;
+  height: 26px;
+  border-radius: 999px 0 0 999px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M8 2.5 L3.5 7 L8 11.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 5px center / 10px 12px no-repeat,
+    linear-gradient(to right, rgba(242, 247, 255, 0.20), rgba(242, 247, 255, 0));
+}
+#bottom_page_controls.bottom_page_tabs_more_left::before { left: 4px; }
+#bottom_page_controls.bottom_page_tabs_more_right::after { right: 4px; transform: scaleX(-1); }
+#bottom_page_tabs {
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (pointer: fine) {
+  #bottom_page_tabs { cursor: grab; }
+  #bottom_page_tabs.bottom_page_tabs_dragging,
+  #bottom_page_tabs.bottom_page_tabs_dragging > .bottom_page_tab { cursor: grabbing; }
+}
+#bottom_page_tabs > .bottom_page_tab {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 96px;
+  max-width: 160px;
+  min-height: 38px;
+  padding: 7px 10px;
+  margin: 0;
+  line-height: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  outline-offset: -2px;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: none;
+  transition: background-color 0.15s ease;
+}
+
+#bottom_page_tabs > .bottom_page_tab:first-child { margin-left: auto; }
+#bottom_page_tabs > .bottom_page_tab:last-child { margin-right: auto; }
+#bottom_page_tabs > .bottom_page_tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+@media(hover: hover) and (pointer: fine) {
+  #bottom_page_tabs > .bottom_page_tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+    color: var(--white);
+  }
+  #bottom_page_tabs > .bottom_page_tab[aria-selected="true"]:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+#bottom_page_tabs > .bottom_page_tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
+  background: rgba(255, 255, 255, 0.38);
+}
+#bottom_page_tabs > .bottom_page_tab:focus-visible {
+  outline: 2px solid rgba(170, 215, 255, 0.95);
+  outline-offset: 1px;
+}
+.main_tabs_enabled { overflow: hidden; }
+.main_tabs_enabled > .main_content_scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-padding-bottom: 12px;
+}
+.bottom_tabs_content {
+  box-sizing: border-box;
+  padding-bottom: 12px;
+}
+.main_tabs_enabled .bottom_tabs_content > #music_root { padding-bottom: 0 !important; }
+.main_tabs_enabled .bottom_tabs_content > #music_root .music_aux_controls button { margin-bottom: 0 !important; }
+body.lrc_fullscreen_active > #bottom_page_tabs_dock,
+body.lrc_fullscreen_active > .bottom_page_footer {
+  display: none !important;
+}
+body > .bottom_page_footer {
+  position: fixed !important;
+  z-index: 91 !important;
+  bottom: 6px;
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  line-height: 22px;
+  margin: 0;
+  white-space: nowrap;
+  top: auto !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+body > #ver_div.bottom_page_footer {
+  right: 8px !important;
+  right: calc(8px + env(safe-area-inset-right, 0px)) !important;
+  max-width: calc(100% - 100px);
+}
+body > #qun_div.bottom_page_footer {
+  left: 8px !important;
+  left: calc(8px + env(safe-area-inset-left, 0px)) !important;
+  max-width: calc(100% - 140px) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body > #ver_div.bottom_page_footer_debug {
+  right: 88px !important;
+  right: calc(88px + env(safe-area-inset-right, 0px)) !important;
+}
+body > #qun_div.bottom_page_footer_debug { max-width: calc(100% - 220px) !important; }
+
+.control_page { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; padding: 0 12px; box-sizing: border-box; color: var(--white); text-align: left; }
+.control_section { min-width: 0; margin: 12px 0; padding: 18px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.12); border-radius: var(--border-radius); }
+.control_section_title { margin: 0 0 14px; font-size: 17px; line-height: 1.45; font-weight: 650; color: var(--white); text-align: left; text-shadow: none; }
+.control_subtitle { margin: 18px 0 8px; font-size: 14px; line-height: 1.5; text-align: left; text-shadow: none; color: rgba(255,255,255,0.8); }
+.control_page_heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.control_heading_text { font-size: 19px; font-weight: 650; }
+.control_hint, .control_status { margin: 8px 0 12px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.78); overflow-wrap: anywhere; word-break: break-word; }
+.control_status { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.08); }
+.control_status[data-state="error"] { background: rgba(145,43,35,0.32); color: #fff; }
+.control_actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.control_page .btn { min-width: 0; max-width: 100%; min-height: 42px; padding: 10px 17px; margin: 0; font-size: 14px; border-radius: 22px; box-sizing: border-box; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); background: rgba(255,255,255,0.07); }
+.control_page_heading .btn { flex: 0 0 auto; }
+.control_section > .control_actions + .control_actions { margin-top: 8px; }
+.control_disclosure { min-width: 0; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; }
+.control_disclosure > summary { cursor: pointer; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.9); }
+.control_disclosure[open] > summary { margin-bottom: 12px; }
+.control_console #input, .control_console #text { width: 100%; box-sizing: border-box; margin: 10px 0; padding: 10px 12px; font-size: 15px; }
+.control_console #input { height: 44px; border-color: rgba(255,255,255,0.45); }
+.control_console #text { height: 124px; resize: vertical; }
+.control_console select { max-width: 100%; margin: 8px; }
+.device_command_console .control_console { padding: 0; }
+.device_command_console .control_section { padding: 12px; margin: 0; background: rgba(255,255,255,0.04); border: 0; }
+.device_info_grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.device_info_grid > .control_section { margin: 0; }
+.device_info_list { display: grid; grid-template-columns: minmax(88px,0.7fr) minmax(0,1.3fr); gap: 9px 14px; margin: 0; font-size: 14px; line-height: 1.6; }
+.device_info_list > dt, .device_info_list > dd { min-width: 0; margin: 0; overflow-wrap: anywhere; word-break: break-word; }
+.device_info_list > dt { color: rgba(255,255,255,0.64); }
+.device_info_list > dd { color: rgba(255,255,255,0.96); font-variant-numeric: tabular-nums; }
+.device_info_list > dd[data-unknown="true"] { color: rgba(255,255,255,0.5); }
+.device_voice_parameters { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; }
+.control_device_list { min-width: 0; margin-top: 8px; }
+.control_device_list .span { display: block; width: 100%; box-sizing: border-box; text-align: left; margin: 4px 0; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; text-shadow: none; overflow-wrap: anywhere; }
+.control_device_list .span[Connected="true"] { background: rgba(0,136,255,0.22); }
+.control_empty { margin: 8px 0; padding: 12px; font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.control_screen_stage { overflow: hidden; border-radius: 10px; }
+.control_screen_diagnostics { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-variant-numeric: tabular-nums; }
+.control_effect_values { display: grid; grid-template-columns: 80px minmax(0,1fr) 58px; align-items: center; gap: 12px 10px; min-width: 0; }
+.control_effect_values > div { min-width: 0; }
+.control_effect_values > div:empty { display: none; }
+.control_effect_values input[type="range"] { width: 100%; min-width: 0; box-sizing: border-box; margin: 15px 0; }
+.control_effect_values > div:nth-child(3n) { text-align: right; font-variant-numeric: tabular-nums; }
+.control_effect_switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 15px; }
+.control_effect_switch { margin-bottom: 0; }
+.control_effect_values + .control_effect_switch { margin-top: 16px; }
+.control_effect_switch + .control_effect_values input[type="range"] { margin: 10px 0; }
+.control_effect_switch input { flex: 0 0 auto; }
+.control_effect_presets { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 12px; }
+.control_effect_presets select { flex: 1 1 auto; min-width: 0; max-width: 100%; height: 36px; margin: 0; }
+.control_effect_presets .btn { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 560px) {
+  .device_info_grid { grid-template-columns: minmax(0,1fr); }
+  .control_page { padding: 0 8px; }
+  .control_section { padding: 15px; }
+  .control_actions > .btn { flex: 1 1 130px; }
+  .device_info_list { grid-template-columns: minmax(88px,0.65fr) minmax(0,1.35fr); gap: 8px 10px; }
+}
+@media (max-width: 360px) {
+  .device_info_list { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  .device_info_list > dd { margin-bottom: 9px; }
+  .control_effect_values { grid-template-columns: 66px minmax(0,1fr) 48px; gap: 4px 6px; font-size: 13px; }
+}
 
 #music_time { margin: 5px 0px; }
 
+input[type=range]::-webkit-slider-thumb { pointer-events: none; }
+input[type=range]::-webkit-slider-runnable-track { pointer-events: none; }
+#music_time::-webkit-slider-thumb,
+#lrc_fullscreen_progress::-webkit-slider-thumb { pointer-events: auto; }
+#music_time::-webkit-slider-runnable-track,
+#lrc_fullscreen_progress::-webkit-slider-runnable-track { pointer-events: auto; }
 input[type=range] {
   margin: 15px 10px;
   background: transparent;
   -webkit-appearance: none;
-  height: 11px;
+  appearance: none;
+  height: 14px;
   width: 50%;
-  border-radius: 15px;
+  border-radius: 999px;
+  outline: none;
+  touch-action: none;
 }
 input[type=range]::-webkit-slider-runnable-track {
-  background: linear-gradient(90deg, #66ccff, var(--primary-blue), var(--warning-yellow), var(--primary-orange), var(--danger-red));
-  height: 8px;
-  border-radius: 15px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff var(--fill, 0%), rgba(0, 0, 0, 0.14) var(--fill, 0%), rgba(0, 0, 0, 0.14) 100%);
 }
 input[type=range]::-moz-range-track {
-  background: linear-gradient(90deg, #66ccff, var(--primary-blue), var(--warning-yellow), var(--primary-orange), var(--danger-red));
-  height: 8px;
-  border-radius: 15px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.14);
+}
+input[type=range]::-moz-range-progress {
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  height: 18px;
-  width: 18px;
-  margin-top: -5px;
-  background: #ffffff;
-  border-radius: 50%;
-  border: 2px solid var(--primary-blue);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s, border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  margin-top: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   cursor: grab;
 }
 input[type=range]::-moz-range-thumb {
   height: 14px;
   width: 14px;
-  margin-top: -5px;
-  background: #ffffff;
+  background: transparent;
   border-radius: 50%;
-  border: 2px solid var(--primary-blue);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s, border-color 0.2s, box-shadow 0.2s;
+  border: none;
+  box-shadow: none;
   cursor: grab;
 }
-@media(hover: hover) and (pointer: fine) {
-  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); border-color: var(--primary-orange); box-shadow: 0 4px 12px rgba(255, 138, 77, 0.4); }
-  input[type=range]::-moz-range-thumb:hover { transform: scale(1.15); border-color: var(--primary-orange); box-shadow: 0 4px 12px rgba(255, 138, 77, 0.4); }
-}
-input[type=range]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(0.95); border-color: var(--primary-orange); box-shadow: 0 4px 12px rgba(255, 138, 77, 0.4); }
-input[type=range]::-moz-range-thumb:active { cursor: grabbing; transform: scale(0.95); border-color: var(--primary-orange); box-shadow: 0 4px 12px rgba(255, 138, 77, 0.4); }
-
-input[type=range][style*="pointer-events: none"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #a0a0a0, #808080); opacity: 0.6; box-shadow: none; }
-input[type=range][style*="pointer-events: none"]::-moz-range-track { background: linear-gradient(90deg, #a0a0a0, #808080); opacity: 0.6; box-shadow: none; }
+input[type=range]::-webkit-slider-thumb:active { cursor: grabbing; }
+input[type=range]::-moz-range-thumb:active { cursor: grabbing; }
+/* 调节条填充平滑过渡（2026-12-05）：读屏（TalkBack）和键盘方向键逐格调节时，白色填充像
+   MiPlay / 设备切换里的自绘音量条一样 0.12s 线性滑到新位置，不再一格一格跳。--fill 要登记成
+   百分比才能参与过渡，且必须 inherits——填充画在滑块的轨道伪元素上，靠继承读取变量；
+   不支持 @property 的浏览器保持原来的即时跳变。拖拽中（data-drag）
+   填充必须跟手，不过渡。#music_time / #lrc_fullscreen_progress 带可见原生滑块，填充要与滑块
+   同步，脚本不为它们启用过渡。首次绘制也不过渡，由脚本在首帧落定后再挂 data-fill-anim。 */
+@property --fill { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+input[type=range][data-fill-anim] { transition: --fill 0.12s linear; }
+input[type=range][data-fill-anim][data-drag] { transition: none; }
 input[disabled1=true] { background: #808080; opacity: 0.6; }
 
 @-webkit-keyframes img {
@@ -635,7 +1066,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 .scroll-wrapper { display: inline-flex; will-change: transform; }
 .scroll-gap { display: inline-block; width: 0.5em; }
 
-/* 手机端只放大上下首，播放/暂停保持原尺寸；收紧间距避免窄屏挤压。 */
 @media (max-width: 767px) {
   #music_btn_prev, #music_btn_next {
     width: 76px !important; height: 58px !important; border-radius: 29px !important;
@@ -667,7 +1097,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 }
 @media(hover: hover) and (pointer: fine) {
   #music_root button:hover:not(:disabled):not([aria-disabled="true"]):not([none="true"]) {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.28);
     transform: scale(1.06);
     box-shadow:
       10px 20px 30px rgba(0, 0, 0, 0.15) inset,
@@ -687,23 +1117,21 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 #music_root button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 #music_btn_play {
+
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20);
   box-shadow:
-    10px 20px 30px rgba(0, 0, 0, 0.15) inset,
-    0 8px 16px 0 rgba(53, 145, 234, 0.4),
-    -10px -10px 15px rgba(255, 255, 255, 0.25) inset,
-    0 6px 20px 0 rgba(53, 145, 234, 0.35) !important;
+    0 8px 16px 0 rgba(0, 0, 0, 0.18),
+    0 6px 20px 0 rgba(0, 0, 0, 0.15) !important;
 }
 @media(hover: hover) and (pointer: fine) {
   #music_btn_play:hover:not(:disabled):not([aria-disabled="true"]):not([none="true"]) {
-    background: #4a9fea !important;
+    background: rgba(255, 255, 255, 0.28) !important;
     transform: scale(1.06);
-    box-shadow:
-      10px 20px 30px rgba(0, 0, 0, 0.2) inset,
-      0 10px 20px 0 rgba(53, 145, 234, 0.55),
-      -10px -10px 15px rgba(255, 255, 255, 0.35) inset,
-      0 8px 26px 0 rgba(53, 145, 234, 0.5) !important;
+    box-shadow: 0 10px 20px 0 rgba(0, 0, 0, 0.22) !important;
   }
 }
+#music_btn_play:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38) !important; }
 #music_btn_play.playing { animation: playPulse 2s ease-in-out infinite; }
 #music_btn_play svg { transition: transform 0.15s ease; }
 #music_btn_play:active:not(:disabled):not([aria-disabled="true"]):not([none="true"]) svg { transform: scale(0.85); }
@@ -728,24 +1156,18 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 @keyframes playPulse {
   0% {
     box-shadow:
-      10px 20px 30px rgba(0, 0, 0, 0.15) inset,
-      0 8px 16px 0 rgba(53, 145, 234, 0.4),
-      -10px -10px 15px rgba(255, 255, 255, 0.25) inset,
-      0 6px 20px 0 rgba(53, 145, 234, 0.35);
+      0 8px 16px 0 rgba(0, 0, 0, 0.18),
+      0 6px 20px 0 rgba(0, 0, 0, 0.15);
   }
   50% {
     box-shadow:
-      10px 20px 30px rgba(0, 0, 0, 0.15) inset,
-      0 10px 22px 0 rgba(53, 145, 234, 0.75),
-      -10px -10px 15px rgba(255, 255, 255, 0.3) inset,
-      0 8px 28px 0 rgba(53, 145, 234, 0.6);
+      0 10px 22px 0 rgba(0, 0, 0, 0.26),
+      0 8px 28px 0 rgba(0, 0, 0, 0.2);
   }
   100% {
     box-shadow:
-      10px 20px 30px rgba(0, 0, 0, 0.15) inset,
-      0 8px 16px 0 rgba(53, 145, 234, 0.4),
-      -10px -10px 15px rgba(255, 255, 255, 0.25) inset,
-      0 6px 20px 0 rgba(53, 145, 234, 0.35);
+      0 8px 16px 0 rgba(0, 0, 0, 0.18),
+      0 6px 20px 0 rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -763,10 +1185,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 @media (min-width: 768px) {
   #music_btn_play { width: 100px !important; height: 64px !important; border-radius: 32px !important; }
   #music_btn_prev, #music_btn_next { width: 72px !important; height: 56px !important; border-radius: 28px !important; }
-  #music_btn_collect, #music_btn_cancel_collect, #music_btn_playmode,
-  #music_btn_background, #music_btn_list {
-    width: 64px !important; height: 46px !important; border-radius: 23px !important; margin: 8px 10px !important;
-  }
+
 }
 @media (min-width: 1200px) {
   #music_btn_play { width: 108px !important; height: 68px !important; border-radius: 34px !important; }
@@ -798,7 +1217,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: rgba(53, 145, 234, 0.9);
+  background: var(--primary-blue);
   flex-shrink: 0;
 }
 #list_title { color: #fff; font-size: 15px; font-weight: 600; text-shadow: none; }
@@ -817,7 +1236,15 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   #list_close_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { transform: rotate(90deg); }
 }
 #list_close_btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { transform: rotate(90deg) scale(0.96); }
-#list_container { flex: 1; overflow-x: hidden; overflow-y: auto; padding: 4px 8px; }
+#list_div.app_playlist_panel > #list_search {
+  -webkit-appearance: none; appearance: none; align-self: stretch; flex: 0 0 auto; min-width: 0; box-sizing: border-box;
+  margin: 8px 8px 3px; padding: 7px 10px 7px 32px; border: 1px solid rgba(255,255,255,.3); border-radius: 8px;
+  color: #fff; font-size: 13px;
+  background: rgba(255,255,255,.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") 10px center / 15px no-repeat;
+}
+#list_div.app_playlist_panel > #list_search::placeholder { color: rgba(255,255,255,.8); opacity: 1; }
+#list_container { flex: 1; overflow-x: hidden; overflow-y: auto; padding: 4px 3px; }
+.music_row_index { min-width: 4ch; margin-right: 4px; flex-shrink: 0; color: rgba(255,255,255,.6); font-size: 12px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) {
   .app_playlist_panel { width: 700px; }
   #list_title { font-size: 16px; }
@@ -830,7 +1257,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   display: none;
   flex-direction: column;
   overflow: hidden;
-  background: var(--background);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -839,7 +1266,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   opacity: 1;
 }
 
-/* The hosts retain their layout/stacking; blur and opacity belong to image layers. */
 .background_image_layer {
   position: absolute;
   left: 0; top: 0;
@@ -852,14 +1278,8 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   .background_image_layer { transition: none !important; }
 }
 
-#lrc_fullscreen_bg {
-  position: absolute;
-  /* Match the music background's viewport host; cover layers own the same overscan. */
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  z-index: 0;
-  display: none;
-}
+.lrc_fullscreen_main > * { display: none !important; }
+.lrc_fullscreen_main h3 { display: none !important; }
 
 #lrc_fullscreen_overlay::before {
   content: '';
@@ -876,7 +1296,8 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 12px 16px 8px;
+
+  padding: 22px 16px 10px;
   gap: 10px;
   flex-shrink: 0;
   color: #fff;
@@ -904,7 +1325,8 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   font-size: 15px;
   font-weight: 700;
   color: #fff;
-  text-shadow: var(--white-shadow);
+
+  text-shadow: none;
   line-height: 1.25;
   overflow: hidden;
   white-space: nowrap;
@@ -937,6 +1359,9 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 @media (min-width: 768px) {
   #lrc_fullscreen_title { font-size: 19px; }
   #lrc_fullscreen_artist { font-size: 14px; }
+
+  #lrc_fullscreen_btns button { width: 56px; height: 56px; -webkit-tap-highlight-color: transparent !important; }
+  #lrc_fullscreen_btns svg { width: 22px; height: 22px; }
 }
 
 #lrc_fullscreen_meta {
@@ -965,10 +1390,11 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 }
 
 #lrc_fullscreen_btns button {
-  border: none;
-  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.0);
+  background: rgba(255,255,255,0.0);
   border-radius: 50%;
-  width: 36px; height: 36px;
+
+  width: 44px; height: 44px;
   color: #fff;
   cursor: pointer;
   padding: 0;
@@ -980,7 +1406,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 }
 @media(hover: hover) and (pointer: fine) {
   #lrc_fullscreen_btns button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
-    background: rgba(255,255,255,0.22);
+    background: rgba(255, 255, 255, 0.28);
     transform: scale(1.08);
   }
 }
@@ -989,7 +1415,7 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   opacity: 0.4;
   cursor: not-allowed;
 }
-#lrc_fullscreen_btns svg { display: block; width: 20px; height: 20px; }
+#lrc_fullscreen_btns svg { display: block; width: 18px; height: 18px; }
 
 #lrc_fullscreen_play.buffering svg {
   animation: musicSpin 1s linear infinite;
@@ -1011,7 +1437,12 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   bottom: 0;
   overflow-x: hidden;
   overflow-y: auto;
+
 }
+
+#lrc_fullscreen_content .music_lrc_div.lrc_center_short { display: flex; flex-direction: column; }
+#lrc_fullscreen_content .music_lrc_div.lrc_center_short h3.lrc:first-child { margin-top: auto !important; }
+#lrc_fullscreen_content .music_lrc_div.lrc_center_short h3.lrc:last-child { margin-bottom: auto !important; }
 
 #lrc_fullscreen_content h3.lrc {
   width: 100% !important;
@@ -1029,7 +1460,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   word-break: break-word !important;
   white-space: normal !important;
 }
-
 
 #lrc_fullscreen_content h3.lrc .lrc-inner {
   display: inline-block;
@@ -1053,13 +1483,10 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
 #lrc_fullscreen_content h3.lrc.current_lrc {
   font-size: 26px !important;
   font-weight: 600 !important;
-  /* 当前句放大必须用真实 font-size：transform 不参与布局，多行换行
-     后视觉高度超出 h3（继承 .lrc 的 overflow:hidden）会被上下裁切；
-     实际字号让行高按真实行高计算，滚动居中也按整行高度对准。 */
+
   letter-spacing: 0.5px;
 }
 
-/* current_lrc 保留滚动/缩放锚点，文字高亮仅跟随 current=true。 */
 #lrc_fullscreen_content h3.lrc[current="true"] {
   color: #fff !important;
   opacity: 1;
@@ -1072,7 +1499,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   transform: scale(1);
 }
 
-/* 全屏占位与当前句同级；提高优先级，避免响应式普通歌词缩放覆盖。 */
 #lrc_fullscreen_content .lrc_placeholder h3.lrc {
   font-size: 26px !important;
   font-weight: 600 !important;
@@ -1083,7 +1509,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   transform: scale(1);
 }
 
-/* 缩回行 */
 #lrc_fullscreen_content h3.lrc.lrc_shrink {
   color: rgba(255,255,255,0.5) !important;
   opacity: 0.65;
@@ -1114,8 +1539,8 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   #lrc_fullscreen_artist { font-size: 11px; }
   #lrc_fs_time { font-size: 10px; }
   #lrc_fullscreen_btns button {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
   }
   #lrc_fullscreen_btns svg {
     width: 16px;
@@ -1127,11 +1552,11 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
     margin: 20px 0 !important;
   }
   #lrc_fullscreen_content h3.lrc .lrc-inner {
-    transform: scale(0.85);             /* 20 × 0.85 = 17px */
+    transform: scale(0.85);
   }
   #lrc_fullscreen_content h3.lrc[current="true"],
   #lrc_fullscreen_content h3.lrc.current_lrc {
-    font-size: 24px !important;         /* 实际字号 24px（原 20×1.2），多行不再被裁 */
+    font-size: 24px !important;
   }
   #lrc_fullscreen_content h3.lrc.lrc_shrink .lrc-inner {
     transform: scale(0.85);
@@ -1163,15 +1588,338 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
     margin: 28px 0 !important;
   }
   #lrc_fullscreen_content h3.lrc .lrc-inner {
-    transform: scale(0.85);             /* 26 × 0.85 ≈ 22px */
+    transform: scale(0.85);
   }
   #lrc_fullscreen_content h3.lrc[current="true"],
   #lrc_fullscreen_content h3.lrc.current_lrc {
-    font-size: 34px !important;         /* 实际字号 34px（原 26×1.31），多行不再被裁 */
+    font-size: 34px !important;
   }
   #lrc_fullscreen_content h3.lrc.lrc_shrink .lrc-inner {
     transform: scale(0.85);
   }
+}
+
+#lrc_fullscreen_footer {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+#lrc_fullscreen_bar {
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+  gap: clamp(12px, 4vw, 28px);
+}
+
+#lrc_fullscreen_bar button {
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.0);
+  background: rgba(255, 255, 255, 0.0);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: background 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+#lrc_fullscreen_bar button svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+#lrc_fullscreen_bar #lrc_fullscreen_play {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.0);
+  border-color: rgba(255, 255, 255, 0.0);
+
+}
+
+#lrc_fullscreen_bar #lrc_fullscreen_play svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media(hover: hover) and (pointer: fine) {
+  #lrc_fullscreen_bar button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.06);
+  }
+  #lrc_fullscreen_play:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+#lrc_fullscreen_bar button:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { transform: scale(0.94); }
+#lrc_fullscreen_bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+#lrc_fullscreen_play.buffering svg {
+  animation: musicSpin 1s linear infinite;
+  -webkit-animation: musicSpin 1s linear infinite;
+}
+
+#lrc_fullscreen_more_dim {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+#lrc_fullscreen_more_panel {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(100% + 10px);
+  z-index: 4;
+  box-sizing: border-box;
+
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transform-origin: center bottom;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+#lrc_fullscreen_more_panel.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#lrc_fullscreen_progress_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#lrc_fullscreen_progress_row .lrc_more_value {
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: Consolas, Monaco, monospace;
+  white-space: nowrap;
+}
+
+#lrc_fullscreen_progress_row .lrc_more_label { display: none; }
+
+#lrc_fullscreen_more_actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 2px 2px;
+}
+
+#lrc_fullscreen_more_actions .lrc_more_action {
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  flex: 0 0 auto;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+#lrc_fullscreen_more_actions .lrc_more_action .lrc_more_text { display: none; }
+
+#lrc_fullscreen_more_actions .lrc_more_action .lrc_more_icon svg { width: 22px; height: 22px; }
+
+@media(hover: hover) and (pointer: fine) {
+  #lrc_fullscreen_more_actions .lrc_more_action:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+#lrc_fullscreen_more_actions .lrc_more_action:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active {
+  background: rgba(255, 255, 255, 0.38);
+  transform: scale(0.94);
+}
+
+#lrc_fullscreen_progress {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+#music_time,
+#lrc_fullscreen_progress {
+  height: 5px;
+  border-radius: 2.5px;
+}
+
+#music_time {
+  margin: 0;
+  display: block;
+}
+#music_time::-webkit-slider-runnable-track,
+#lrc_fullscreen_progress::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 2.5px;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff var(--fill, 0%), rgba(0, 0, 0, 0.14) var(--fill, 0%), rgba(0, 0, 0, 0.14) 100%);
+}
+#music_time::-moz-range-track,
+#lrc_fullscreen_progress::-moz-range-track {
+  height: 5px;
+  border-radius: 2.5px;
+  background: rgba(0, 0, 0, 0.14);
+}
+#music_time::-moz-range-progress,
+#lrc_fullscreen_progress::-moz-range-progress {
+  height: 5px;
+  border-radius: 2.5px;
+  background: #ffffff;
+}
+#music_time::-webkit-slider-thumb,
+#lrc_fullscreen_progress::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -4.5px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
+}
+#music_time::-moz-range-thumb,
+#lrc_fullscreen_progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
+}
+
+#lrc_fullscreen_volume_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#lrc_fullscreen_volume_row .lrc_more_label {
+  flex-shrink: 0;
+  width: 48px;
+  min-width: 48px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: none;
+}
+
+#lrc_fullscreen_volume_row .lrc_more_value {
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: Consolas, Monaco, monospace;
+  white-space: nowrap;
+}
+
+#lrc_fullscreen_volume {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  outline: none;
+}
+
+.lrc_more_action {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+
+.lrc_more_action .lrc_more_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.lrc_more_action .lrc_more_icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.lrc_more_action .lrc_more_text {
+  font-size: 14px;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media(hover: hover) and (pointer: fine) {
+  .lrc_more_action:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+.lrc_more_action:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); transform: scale(0.98); }
+
+@media (max-width: 414px) {
+  #lrc_fullscreen_footer { padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  #lrc_fullscreen_bar button { width: 48px; height: 48px; }
+  #lrc_fullscreen_bar button svg { width: 22px; height: 22px; }
+  #lrc_fullscreen_bar #lrc_fullscreen_play { width: 64px; height: 64px; }
+  #lrc_fullscreen_bar #lrc_fullscreen_play svg { width: 28px; height: 28px; }
+  #lrc_fullscreen_more_panel { left: 12px; right: 12px; }
 }
 
 #music_lrc .music_lrc_div.lrc-center {
@@ -1182,8 +1930,6 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   padding-bottom: 0 !important;
 }
 
-/* Size only popup surfaces: leave centering transforms, content scrollers and
-   animation/style layers intact. Override legacy inline 70vw/78vw/90% sizes. */
 .app_dialog_wrap,
 .app_playlist_panel {
   width: max-content !important;
@@ -1220,3 +1966,484 @@ input[disabled1=true] { background: #808080; opacity: 0.6; }
   max-width: 100%;
   box-sizing: border-box;
 }
+
+@media (min-width: 768px) {
+  .app_dialog_wrap.music_list_dialog,
+  #list_div.app_playlist_panel {
+    width: 640px !important;
+    min-width: 0 !important;
+    max-width: 92vw !important;
+  }
+}
+@media (min-width: 768px) {
+  .app_dialog_wrap.miplay_wide_dialog {
+    width: 640px !important;
+    min-width: 0 !important;
+    max-width: 92vw !important;
+  }
+}
+.app_dialog_wrap.miplay_wide_dialog > .app_dialog_panel {
+  width: 100% !important;
+}
+
+.control_section.mask,
+#custom_ip_page,
+#login_div,
+#login_selection_div,
+#pwd_login_div,
+.app_dialog_panel,
+.app_playlist_panel {
+  background: var(--control-glass) !important;
+  -webkit-backdrop-filter: blur(var(--control-glass-blur));
+  backdrop-filter: blur(var(--control-glass-blur));
+  border: 1px solid var(--control-card-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--control-glass-shadow);
+  box-sizing: border-box;
+}
+
+.control_section.mask,
+#custom_ip_page,
+#login_div,
+#login_selection_div,
+#pwd_login_div { box-shadow: 0 12px 20px -12px rgba(0,0,0,.42); isolation: isolate; }
+.control_section .control_status {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--control-text);
+}
+.control_section .control_status[data-state="error"] { background: transparent; color: #ffd5d0; }
+.control_page_header .control_page_heading { margin-top: 0; }
+.control_page_header .control_status:last-child { margin-bottom: 0; }
+.home_preferences { text-align: center; }
+.home_preferences > .control_section_title { text-align: center; }
+.home_preferences_fields { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; }
+.home_preference_field { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+.home_preference_field > text { flex: 0 0 auto; }
+.home_preference_field select { min-width: 120px; max-width: 100%; height: 40px; margin: 0; padding: 6px 12px; font-size: 15px; background: rgba(0,0,0,.10); border: 1px solid var(--white); border-radius: 10px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+#connection_actions {
+  width: calc(100% - 24px);
+  max-width: 440px;
+  margin: 18px auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #26384d;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-color: var(--control-card-border);
+  border-radius: 15px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--control-glass-shadow);
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  #connection_actions {
+    background: var(--control-glass);
+    -webkit-backdrop-filter: blur(var(--control-glass-blur));
+    backdrop-filter: blur(var(--control-glass-blur));
+  }
+}
+#connection_actions > .connection_actions_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#connection_actions > .connection_actions_buttons > .app_btn {
+  flex: 1 1 132px !important;
+  min-width: 0;
+  min-height: 40px;
+  margin: 4px;
+}
+#custom_ip_page,
+#login_div {
+  width: calc(100% - 24px);
+  max-width: 520px;
+  min-width: 0;
+  margin: 18px auto;
+  padding: 22px;
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#custom_ip_page > input[type="text"],
+#custom_ip_page > select,
+#login_div input:not([type="button"]):not([type="checkbox"]),
+#login_div select {
+  display: block;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  margin: 12px auto;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--control-field-border);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(0,0,0,.10);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: 16px;
+}
+#custom_ip_page > select option { background: #345879; color: #fff; }
+#custom_ip_page .btn,
+#login_div .btn,
+#login_selection_div .btn,
+#pwd_login_div .btn {
+  max-width: 100%;
+  min-height: 42px;
+  margin: 6px;
+  padding: 10px 18px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  font-size: 14px;
+  white-space: normal;
+
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-shadow: none;
+  transition: background-color .15s, border-color .15s;
+}
+#custom_ip_page .btn::after,
+#login_div .btn::after,
+#login_selection_div .btn::after,
+#pwd_login_div .btn::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  #custom_ip_page .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  #login_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  #login_selection_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover,
+  #pwd_login_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); box-shadow: none; transform: none; }
+}
+#custom_ip_page .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+#login_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+#login_selection_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active,
+#pwd_login_div .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); box-shadow: none; transform: none; }
+#custom_ip_page .btn:disabled,
+#login_div .btn:disabled,
+#login_selection_div .btn:disabled,
+#pwd_login_div .btn:disabled { background: rgba(255,255,255,.07); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#login_selection_div, #pwd_login_div { min-width: 0; max-width: 100%; }
+#login_div img, #login_div canvas { max-width: 100%; height: auto; }
+#login_div p, #login_div h3, .app_dialog_panel p { overflow-wrap: anywhere; word-break: break-word; }
+.app_dialog_panel { color: #fff; }
+.app_dialog_panel > div:first-child { background: var(--primary-blue) !important; }
+.app_dialog_panel > div { min-width: 0; }
+.app_dialog_panel input:not([type="checkbox"]):not([type="range"]),
+.app_dialog_panel textarea, .app_dialog_panel select { max-width: 100%; box-sizing: border-box; }
+
+.app_dialog_panel .btn {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.25);
+  box-shadow: none; text-shadow: none; filter: none; transform: none;
+  color: #fff; border-radius: 12px; min-height: 38px; padding: 8px 15px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background-color .15s, border-color .15s;
+}
+.app_dialog_panel .btn::after { display: none; }
+@media (hover: hover) and (pointer: fine) { .app_dialog_panel .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); box-shadow: none; transform: none; } }
+.app_dialog_panel .btn:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); box-shadow: none; transform: none; }
+.app_dialog_panel .btn:disabled { background: rgba(255,255,255,.07); box-shadow: none; opacity: .5; cursor: default; }
+.command_dialog_hint { white-space: pre-line; overflow-wrap: anywhere; text-align: left; }
+.command_dialog .command_dialog_input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--control-field-border);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.command_dialog_output {
+  min-width: 0;
+  max-height: 35vh;
+  max-height: 35dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font: 14px/1.65 ui-monospace, Consolas, monospace;
+  color: var(--control-text);
+  text-align: left;
+}
+.command_dialog .command_dialog_output {
+  background: rgba(0,0,0,.10);
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  box-sizing: border-box;
+  min-height: 84px;
+  margin: 12px 0;
+}
+.command_dialog .control_status[data-state="error"] { color: #ffd5d0; }
+.command_dialog_execute { display: block; margin: 12px auto 0; }
+
+input:not([type]):not(.form-input):focus,
+input[type="text"]:not(.form-input):focus,
+input[type="search"]:not(.form-input):focus,
+input[type="password"]:not(.form-input):focus,
+input[type="number"]:not(.form-input):focus,
+input[type="time"]:not(.form-input):focus,
+textarea:not(.form-input):focus {
+
+  outline: 1px solid rgba(255,255,255,.85) !important;
+  outline-offset: -2px;
+}
+/* 键盘焦点环（2026-12-05）：仅键盘导航（Tab/方向键）聚焦时显示，鼠标和触摸聚焦不显示。
+   调节条、下拉框等全站通用，不再限定在弹窗内；关闭按钮原有的 outline:none !important 在此覆盖。
+   select 另按 .kb_input 判断：Chromium 对鼠标点击、触摸点按聚焦的 select 也判定为
+   :focus-visible，只靠 :focus-visible 挡不住，改由脚本在 html 上记录"最近一次输入是键盘"。 */
+input[type="range"]:focus-visible,
+input[type="color"]:focus-visible,
+input[type="file"]:focus-visible,
+.app_dialog_close:focus-visible,
+.app_dialog_close_icon:focus-visible,
+#lrc_fullscreen_btns button:focus-visible,
+[tabindex]:focus-visible,
+.kb_input select:focus { outline: 2px solid rgba(160,210,255,0.95) !important; outline-offset: 2px; }
+/* 自绘音量条（设备切换卡片、妙播设备音量）上的读屏滑块整体透明（opacity:0），自身的焦点环
+   跟着不可见，改画在可见的轨道上。透明滑块不接收指针，只有键盘（或读屏）聚焦到它时
+   轨道才处于 focus-within，鼠标拖动和触摸不会触发。 */
+.vol_card_track:focus-within { outline: 2px solid rgba(160,210,255,0.95); outline-offset: 2px; }
+#custom_ip_page :disabled, #login_div :disabled, .app_dialog_panel :disabled { opacity: 0.55; cursor: default; }
+#quality_div { min-width: 0; }
+#quality_div > text { white-space: normal; overflow-wrap: anywhere; line-height: 1.65; }
+#lrc_fullscreen_title, #lrc_fullscreen_artist,
+#lrc_fullscreen_title .marquee-wrapper, #lrc_fullscreen_artist .marquee-wrapper { text-align: left; }
+.miplay_channel_tabs { display: flex; align-items: center; gap: 4px; padding: 5px; margin: 0 0 12px; border: 1px solid var(--control-card-border); border-radius: 999px; background: rgba(0,0,0,.10); }
+.miplay_channel_tab { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 7px 10px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer; box-shadow: none; -webkit-appearance: none; appearance: none; transition: background-color .15s; }
+.miplay_channel_tab[aria-pressed="true"] { background: rgba(255,255,255,0.20); color: #fff; opacity: 1; border: 1px solid rgba(255,255,255,0.28); }
+.miplay_channel_tab:disabled:not([aria-pressed="true"]) { opacity: .5; cursor: default; }
+.miplay_channel_tab:focus-visible { outline: 2px solid rgba(170,215,255,.95); outline-offset: 1px; }
+@media (hover:hover) and (pointer:fine) { .miplay_channel_tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); } }
+.miplay_channel_tab:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
+.screen_direct_actions { margin-top: 10px; margin-bottom: 8px; }
+
+.screen_fullscreen_main {
+  z-index: 120 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#screen_div.screen_fullscreen {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 120;
+  width: 100%; height: 100%; max-width: none; margin: 0; padding: 0;
+  display: block !important; overflow: auto; background: #000;
+}
+#screen_div.screen_fullscreen > .control_screen_card {
+  width: 100%; max-width: none !important; margin: 0 !important; height: 100%;
+  padding: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  display: flex; flex-direction: column; background: #000 !important; box-shadow: none; border: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
+}
+#screen_div.screen_fullscreen > .control_screen_card > .control_section_title,
+#screen_div.screen_fullscreen > .control_screen_card > .control_hint,
+#screen_div.screen_fullscreen > .control_screen_card > .control_disclosure:not(.screen_diagnostics_disclosure) { display: none; }
+#screen_div.screen_fullscreen #screen_stage {
+  flex: 1 1 0; min-height: 0; height: auto !important; padding-bottom: 0 !important;
+  border-radius: 0; background: #000;
+}
+#screen_div.screen_fullscreen #screen_img,
+#screen_div.screen_fullscreen #screen_video { object-fit: contain; }
+#screen_div.screen_fullscreen .screen_direct_actions,
+#screen_div.screen_fullscreen .screen_diagnostics_disclosure {
+  flex: 0 0 auto; margin: 0; padding: 6px 10px;
+  background: #151515; border-top: 1px solid rgba(255, 255, 255, .12);
+}
+#screen_div.screen_fullscreen .screen_direct_actions { justify-content: center; }
+#screen_div.screen_fullscreen .screen_direct_actions > .btn { flex: 0 1 auto; padding: 6px 12px; min-height: 36px; }
+#screen_div.screen_fullscreen .screen_diagnostics_disclosure[open] > summary { margin-bottom: 0; }
+#screen_div.screen_fullscreen #screen_stream_status { max-height: 25vh; overflow: auto; }
+.control_collapse_heading { display: flex; align-items: center; gap: 6px; min-height: 24px; margin: 0; cursor: pointer; }
+.control_section.control_disclosure:not([open]) { padding-top: 14px; padding-bottom: 14px; }
+.bluetooth_list_group_title { margin: 0; padding: 9px 10px; border-top: 1px solid rgba(255,255,255,.22); background: transparent; font-size: 13px; font-weight: 600; }
+.bluetooth_list_group_title:first-child { border-top: 0; }
+.music_details_fields { margin: 0; color: #fff; text-align: left; }
+.music_details_fields dt { margin-top: 10px; font-size: 12px; opacity: .75; }
+.music_details_fields dd { margin: 3px 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.music_details_lyrics { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; color: rgba(255,255,255,.85); font: 13px/1.65 inherit; }
+.music_details_lyrics:empty { display: none; }
+.bluetooth_connect_details { margin: 0; padding: 15px 20px; color: #fff; text-align: left; }
+.bluetooth_connect_details dt { margin-top: 9px; font-size: 12px; opacity: .78; }
+.bluetooth_connect_details dt:first-child { margin-top: 0; }
+.bluetooth_connect_details dd { margin: 2px 0 8px; font-size: 13px; overflow-wrap: anywhere; }
+.bluetooth_connect_actions { flex: 0 0 auto; padding: 0 16px 12px; }
+.bluetooth_connect_actions > .btn { flex: 1 1 120px; margin: 0; }
+@media (max-width: 560px) {
+  #screen_div .control_screen_card { padding: 8px; }
+  .control_screen_card > .control_section_title, .control_screen_card > .control_hint { margin-left: 4px; margin-right: 4px; }
+  .control_screen_stage { border-radius: 9px; }
+}
+.bluetooth_device_row { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; margin: 0 0 6px; padding: 9px; border: 1px solid rgba(255,255,255,.17); border-radius: 9px; background: rgba(255,255,255,.05); color: #fff; cursor: pointer; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background-color .15s; }
+.bluetooth_device_row[Connected="true"] { border-color: rgba(255,255,255,.17); background: rgba(255,255,255,.05); }
+.bluetooth_device_icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 9px; background: rgba(255,255,255,.10); font-size: 22px; }
+.bluetooth_device_summary { flex: 1; min-width: 0; text-align: left; }
+.bluetooth_device_name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bluetooth_device_meta { margin-top: 3px; font-size: 12px; opacity: .82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bluetooth_device_chevron { width: 18px; min-width: 18px; max-width: 18px; flex: 0 0 18px; font-size: 23px; line-height: 1; text-align: center; opacity: .8; }
+.bluetooth_device_row:not(:disabled):not([aria-disabled="true"]):not([none="true"]):active { background: rgba(255, 255, 255, 0.38); }
+.bluetooth_device_row:focus-visible { outline: 2px solid rgba(170,215,255,.95); outline-offset: 2px; }
+@media (hover:hover) and (pointer:fine) { .bluetooth_device_row:not(:disabled):not([aria-disabled="true"]):not([none="true"]):hover { background: rgba(255, 255, 255, 0.28); } }
+#song_list_div.song_list_panel { padding: 0 8px; }
+.song_list_panel .song_list_row { display: flex; align-items: center; gap: 10px; padding: 9px; border: 1px solid rgba(255,255,255,.17); border-radius: 9px; background: rgba(255,255,255,.05); }
+.song_list_icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 9px; object-fit: cover; background: rgba(255,255,255,.10); }
+.song_list_summary { flex: 1; min-width: 0; text-align: left; }
+.song_list_name { color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song_list_meta { margin-top: 3px; color: rgba(255,255,255,.72); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.control_switch_options, .control_button_options { flex: 0 0 100%; width: 100%; }
+.control_switch_options { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px 18px; }
+.control_toggle_option { display: inline-flex; align-items: center; gap: 10px; flex: 0 1 auto; max-width: 100%; color: #fff; font-size: 14px; }
+.control_toggle_option .app_toggle_label { cursor: default; }
+/* 服务启动失败的原因：紧跟在对应开关所在行之后，独占一行。 */
+.control_toggle_error { flex: 0 0 100%; width: 100%; margin: -4px 0 2px; color: rgb(255, 138, 128); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.control_toggle_option .app_toggle { min-width: 46px; min-height: 28px; width: 46px; height: 28px; padding: 0; flex: 0 0 46px; margin: 0; border-radius: 999px; }
+.control_switch_options .app_toggle { margin-left: 0; margin-right: 0; }
+.music_library_paging { justify-content: center; margin-top: 14px; }
+.music_library_preview > .music_library_body { display: flex; flex-direction: column; min-height: 0; overflow: hidden !important; }
+.music_library_tools { flex: 0 0 auto; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 8px; }
+.music_library_tools > .control_status { flex: 1 1 auto; min-width: 0; margin: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music_library_tools > .control_hint { flex: 0 0 auto; margin: 0; white-space: nowrap; }
+.music_library_tools > .btn { flex: 0 0 auto; min-width: 0; min-height: 34px; margin: 0; padding: 6px 12px; font-size: 13px; white-space: nowrap; }
+
+.music_library_tools { flex-wrap: nowrap; align-items: center; }
+.music_library_tools > .music_library_status { flex: 1 1 auto; min-width: 0; margin: 0; text-align: left; white-space: normal; overflow: visible; font-size: 11px; line-height: 1.4; }
+.music_library_preview .music_search_results { max-height: 48vh; overflow: auto; overscroll-behavior: contain; }
+.music_library_body > .music_search_results { flex: 1 1 auto; min-height: 120px; }
+.music_library_footer { flex: 0 0 auto; flex-wrap: nowrap; justify-content: center; margin: 0; padding: 10px 12px 14px; border-top: 1px solid rgba(255,255,255,.18); gap: 6px; }
+.music_library_tools > .btn { margin-left: auto; }
+.music_library_tools > .control_status, .music_library_tools > .control_hint { margin-right: auto; min-width: 0; }
+.music_library_footer > .btn { flex: 0 0 auto; min-width: 0; min-height: 36px; margin: 0; padding: 7px 9px; font-size: 13px; white-space: nowrap; }
+.music_library_page_select { min-width: 64px; max-width: 112px; margin: 0; border: 1px solid var(--control-field-border); border-radius: 10px; background: rgba(0,0,0,.10); color: #fff; box-sizing: border-box; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.music_library_page_select option { background: #345879; color: #fff; }
+
+.music_list_dialog .music_list_filter { flex: 0 0 auto; margin-bottom: 8px; }
+.music_list_dialog .music_list_filter > input {
+  width: 100%; min-width: 0; box-sizing: border-box; margin: 0;
+  border: 1px solid rgba(255,255,255,.7); border-radius: 8px; padding: 7px 10px;
+  color: #fff; background: transparent; font-size: 13px;
+}
+.music_list_dialog .music_list_filter > input::placeholder { color: rgba(255,255,255,.8); opacity: 1; }
+.music_list_dialog .music_list_filter_status { margin-top: 4px; color: rgba(255,255,255,.82); font-size: 12px; text-align: left; }
+.music_list_dialog .music_list_filter_status:empty { display: none; }
+@media (max-width: 560px) {
+  .home_preferences_fields { flex-direction: column; gap: 14px; }
+  .home_preference_field { width: 100%; }
+  .home_preference_field > text { flex-basis: 56px; text-align: right; }
+  .home_preference_field select { width: min(210px,65%); }
+  #custom_ip_page, #login_div { width: calc(100% - 16px); padding: 18px 14px; }
+  #custom_ip_page .btn, #login_div .btn { max-width: calc(100% - 12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom_ip_page *, #login_div *, .command_dialog * { animation: none !important; transition: none !important; }
+}
+
+.app_toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 170px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: left;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app_toggle_label { min-width: 0; overflow-wrap: anywhere; }
+.app_toggle_track {
+  display: inline-block;
+  width: 46px;
+  height: 28px;
+  flex: 0 0 46px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.25);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.13);
+  position: relative;
+  transition: background-color .18s;
+}
+.app_toggle_track::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  transition: transform .18s;
+}
+.app_toggle[aria-checked="true"] .app_toggle_track { background: var(--primary-blue); }
+.app_toggle[aria-checked="true"] .app_toggle_track::after { transform: translateX(18px); }
+.app_toggle:disabled { opacity: .5; cursor: default; }
+.app_toggle:focus-visible { outline: 2px solid rgba(170,215,255,.95); outline-offset: 2px; }
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  flex: 0 0 20px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.72);
+  border-radius: 50%;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  border-color: var(--primary-blue);
+  background-color: var(--primary-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='m5 10 3 3 7-7'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+input[type="checkbox"]:indeterminate { background: linear-gradient(white,white) center / 10px 2px no-repeat var(--primary-blue); border-color: var(--primary-blue); }
+input[type="checkbox"]:focus-visible { outline: 2px solid rgba(170,215,255,.95); outline-offset: 3px; }
+input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+.control_effect_switch input[type="checkbox"],
+input[type="checkbox"][id$="_switch"] {
+  width: 46px;
+  height: 28px;
+  min-width: 46px;
+  flex: 0 0 46px;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 14px 14px, #fff 10.5px, transparent 11.5px), rgba(255,255,255,.25);
+  transition: background-color .18s;
+}
+.control_effect_switch input[type="checkbox"]:checked,
+input[type="checkbox"][id$="_switch"]:checked {
+  background: radial-gradient(circle at 32px 14px, #fff 10.5px, transparent 11.5px), var(--primary-blue);
+}
+@media (max-width: 560px) { .control_actions > .app_toggle { flex: 1 1 190px; } }
+@media (prefers-reduced-motion: reduce) { .app_toggle_track, .app_toggle_track::after { transition: none; } }
+
+/* 全屋播放的成员卡片（外壳同设备切换的设备卡片，见 04_features.js 的 addMember）：名称下面是这台音箱的音量条，
+   再下面是声道分段条，比对话框里“本机自己的声道”那一行矮一点。 */
+.miplay_group_card .miplay_channel_tabs { margin: 8px 0 0; }
+.miplay_group_card .miplay_channel_tab { min-height: 32px; padding: 5px 8px; }
+.miplay_group_desync_alert { margin: 0 0 10px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); font-size: 11px; line-height: 1.5; word-break: break-word; white-space: pre-line; }

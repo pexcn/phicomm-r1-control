@@ -58,12 +58,35 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(self.page.evaluate("typeof R1Config"), "undefined")
         self.assertEqual(self.page.locator("#qun_div, #beian_div").count(), 0)
         self.assertEqual(self.page.locator('script[src*="js/r1_control.min.js"]').count(), 1)
-        self.page.get_by_role("button", name="进入新UI", exact=True).click()
+        self.page.wait_for_function("window.jQuery?.fn.jquery === '3.6.0'")
+        muxer = self.page.evaluate("webStaticAssetUrl('/jmuxer.min.js')")
+        self.assertEqual(muxer, reference + "jmuxer.min.js")
+        self.page.add_script_tag(url=muxer)
+        self.assertEqual(self.page.evaluate("typeof JMuxer"), "function")
+        self.page.get_by_role("button", name="进入配网页面", exact=True).click()
+        self.page.wait_for_selector("#ssid")
+        self.assertTrue(self.page.url.startswith(reference + "config_wifi/"))
+        self.page.locator("#backBtn").click()
+        self.page.wait_for_selector("#input")
+        self.assertEqual(self.page.url, reference + "?no_auto_connect")
+        # The author removed the shortcut but still publishes the separate UI.
+        self.page.goto(reference + "newui/")
         self.page.get_by_role("button", name="关闭", exact=True).wait_for()
         self.assertTrue(self.page.url.startswith(reference + "newui/"))
-        self.page.goto(reference + "config_wifi/")
-        self.page.wait_for_selector("#ssid")
-        self.assertEqual(self.page.evaluate("jQuery.fn.jquery"), "3.6.0")
+
+    def test_upstream_adb_and_scanner_navigation(self):
+        reference = self.base + "upstream/"
+        self.page.goto(reference + "?no_auto_connect")
+        self.page.wait_for_selector("#input")
+        self.page.evaluate("openAdb()")
+        self.page.wait_for_selector("#backHomeBtn")
+        self.assertTrue(self.page.url.startswith(reference + "adb/"))
+        self.page.wait_for_function("typeof ADBConsole !== 'undefined'")
+        self.page.goto(reference + "device_scan.html")
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.locator("#backHomeBtn").click()
+        self.page.wait_for_selector("#input")
+        self.assertEqual(self.page.url, reference)
 
     def test_upstream_storage_is_isolated_and_clear_is_scoped(self):
         self.context.route(self.base + "storage-probe.html", lambda route: route.fulfill(content_type="text/html", body="<!doctype html>"))
@@ -125,6 +148,23 @@ class BrowserTests(unittest.TestCase):
         self.page.wait_for_selector("#input")
         self.assertTrue(self.page.url.startswith(base + "upstream/"))
         self.assertEqual(self.page.evaluate("R1Upstream.baseUrl"), base + "upstream/")
+        self.page.goto(base + "upstream/config_wifi/")
+        self.page.wait_for_selector("#ssid")
+        self.assertEqual(self.page.url, base + "upstream/config_wifi/")
+        self.assertTrue(self.page.evaluate("""Array.from(document.styleSheets).some(
+            sheet => sheet.href?.startsWith(R1Upstream.baseUrl + 'sub_pages.css') && sheet.cssRules.length
+        )"""))
+        # Capture the Android offline copy without writing to a real device.
+        offline = self.page.evaluate("""async () => {
+            const saved = new Promise(resolve => {
+                window.writeTextToPrivateDoc = (name, html) => resolve(html);
+                window.cacheFailed = () => resolve("");
+            });
+            cacheProvisioningPage();
+            const doc = new DOMParser().parseFromString(await saved, "text/html");
+            return [doc.documentElement.dataset.homeUrl, doc.querySelectorAll("script[src]").length];
+        }""")
+        self.assertEqual(offline, [base + "upstream/?no_auto_connect", 0])
         self.page.goto(base + "upstream/newui/")
         self.page.get_by_role("button", name="关闭", exact=True).wait_for()
         self.assertEqual(self.page.url, base + "upstream/newui/")
