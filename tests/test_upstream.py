@@ -1,5 +1,6 @@
 """原始快照、生成结果与补丁失败保护的关键回归。"""
 import importlib.util
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
@@ -36,6 +37,22 @@ class UpstreamTests(unittest.TestCase):
             self.assertFalse((output / "sync.py").exists())
             self.assertFalse((output / "patches.json").exists())
 
+    def test_capture_bypasses_stale_cache_and_retries_gateway_timeout(self):
+        origin = "https://reference.test/"
+        url = origin + "js/control.js?v=1"
+        manifest = {"origin": origin, "files": [
+            {"kind": "author", "path": "js/control.js", "source_url": url}
+        ]}
+        response = BytesIO(b"current")
+        response.url = url
+        timeout = sync.HTTPError(url, 522, "Connection timed out", {}, None)
+        with tempfile.TemporaryDirectory() as directory, patch.object(sync.time, "sleep"):
+            with patch.object(sync, "urlopen", side_effect=[timeout, response]) as fetch:
+                sync.capture(manifest, Path(directory))
+            self.assertEqual(fetch.call_count, 2)
+            self.assertRegex(fetch.call_args.args[0], r"^https://reference\.test/js/control\.js\?v=1&t=\d+$")
+            self.assertEqual((Path(directory) / "js/control.js").read_bytes(), b"current")
+
     def test_modified_original_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             candidate = Path(directory) / "candidate"
@@ -58,7 +75,7 @@ class UpstreamTests(unittest.TestCase):
             bad_patch.write_text(json.dumps(patches), encoding="utf-8")
             with patch.object(sync, "PATCHES", bad_patch):
                 with self.assertRaisesRegex(ValueError, "补丁上下文不匹配"):
-                    sync.import_snapshot(manifest, candidate, "2026-11-11", 2863)
+                    sync.import_snapshot(manifest, candidate, "2026-11-11", manifest["web_version"])
         self.assertEqual(sync.MANIFEST.read_bytes(), before)
         self.assertEqual({path.relative_to(sync.ORIGINAL): path.read_bytes() for path in sync.ORIGINAL.rglob("*") if path.is_file()}, original)
 

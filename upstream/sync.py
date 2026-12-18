@@ -7,6 +7,8 @@ import re
 from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -103,20 +105,35 @@ def verify(files, output):
         raise ValueError("\n".join(errors))
 
 
+def download_asset(url, origin):
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=30) as response:
+                if urlsplit(response.url).hostname != urlsplit(origin).hostname:
+                    raise ValueError(f"上游资源跳转到其他站点: {url}")
+                return response.read()
+        except HTTPError as error:
+            error.close()
+            if error.code not in {502, 503, 504, 522} or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def capture(manifest, output):
     if output.exists() and any(output.iterdir()):
         raise ValueError("抓取目录必须为空，避免覆盖已有快照")
     output.mkdir(parents=True, exist_ok=True)
+    # The CDN may serve an older control script without the page's timestamp.
+    timestamp = time.time_ns() // 1_000_000
     for entry in manifest["files"]:
         name = safe_path(entry["path"])
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         if entry["kind"] == "author":
-            url = entry["source_url"]
-            with urlopen(url, timeout=30) as response:
-                if urlsplit(response.url).hostname != urlsplit(manifest["origin"]).hostname:
-                    raise ValueError(f"上游资源跳转到其他站点: {url}")
-                target.write_bytes(response.read())
+            source = urlsplit(entry["source_url"])
+            query = "&".join(filter(None, (source.query, f"t={timestamp}")))
+            url = source._replace(query=query).geturl()
+            target.write_bytes(download_asset(url, manifest["origin"]))
         else:
             shutil.copyfile(ORIGINAL / name, target)
         print(name)
